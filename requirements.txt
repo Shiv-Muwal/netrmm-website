@@ -1,5 +1,9 @@
 asgiref==3.5.1
 backports.zoneinfo==0.2.1
 Django==4.0.4
+django-countries==7.3.2
+django-phonenumber-field==6.1.0
 django-widget-tweaks==1.4.12
+phonenumbers==8.12.47
 sqlparse==0.4.2
+typing_extensions==4.2.0

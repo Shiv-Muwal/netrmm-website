@@ -17,6 +17,10 @@ from django.contrib import admin
 from django.urls import path
 from . import views
 
+admin.site.site_header = "NetRMM Website Admin"
+admin.site.site_title = "NetRMM Website Admin Portal"
+admin.site.index_title = "Welcome to NetRMM Website Admin"
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage),
