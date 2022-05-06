@@ -1,4 +1,5 @@
 {% load static %}
+{% load widget_tweaks %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -1177,7 +1178,7 @@
           </div>
 
           <div class="col-lg-6">
-            <form action="forms/contact.php" method="post" class="php-email-form">
+            <!-- <form action="forms/contact.php" method="post" class="php-email-form">
               <div class="row gy-4">
 
                 <div class="col-md-6">
@@ -1205,7 +1206,100 @@
                 </div>
 
               </div>
+            </form> -->
+
+            <form action="{% url 'customers:add_customer' %}" method="post">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.firstname.id_for_label  }}">First Name *</label>
+                {% render_field form.firstname class+="form-control" %}
+                </div>
+                <div class="col-md">
+                <label for="{{ form.lastname.id_for_label  }}">Last Name *</label>
+                {% render_field form.lastname class+="form-control" %}
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.company_name.id_for_label  }}">Company Name *</label>
+                {% render_field form.company_name class+="form-control" %}
+                </div>
+
+                <div class="col-md">
+                  <label for="{{ form.bracket.id_for_label  }}">Type</label>
+                  {% render_field form.bracket class+="form-select" %}
+               </div>
+
+              </div>
+
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.email.id_for_label  }}">Email *</label>
+                  {% render_field form.email class+="form-control" %}
+                  </div>
+                
+                  <div class="col-md">
+                    <label for="{{ form.phone_number.id_for_label  }}">Contact Number *</label>
+                    {% render_field form.phone_number class+="form-control" %}
+                  </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.address.id_for_label  }}">Address</label>
+                  {% render_field form.address rows="3" class+="form-control" %}
+              </div>
+          
+              </div>
+
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.country.id_for_label  }}">Country</label>
+                  {% render_field form.country class+="form-select" %}
+                </div>
+
+                <div class="col-md">
+                  <label for="{{ form.contact_mode.id_for_label  }}">Contact Mode</label>
+                  {% render_field form.contact_mode class+="form-select" %}
+                </div>
+          
+              </div>
+
+              <div class="row">
+                <div class="col-md">
+                  <label for="{{ form.number_of_devices.id_for_label  }}">No. of Devices *</label>
+                  {% render_field form.number_of_devices class+="form-control" %}
+                </div>
+
+                <div class="col-md">
+                  <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name:</label>
+                  {% render_field form.subdomain class+="form-control" %}
+                </div>
+              </div>
+              <br>
+              <button class="btn btn-primary" type="submit">Submit</button>
+              <br>
+              <br>
+              {% if form.errors %}
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <div class="alert alert-danger">
+                    <strong>{{ error|escape }}</strong>
+                    </div>
+                  {% endfor %}
+                {% endfor %}
+
+              {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">
+                <strong>{{ error|escape }}</strong>
+                </div>
+              {% endfor %}
+
+              {% endif %}
             </form>
+
 
           </div>
 
@@ -1318,6 +1412,15 @@
 
   <!-- Template Main JS File -->
   <script src="{% static 'js/main.js' %}"></script>
+
+  {% if anchor %}
+  <script type='text/javascript'>
+  
+  window.onload = function() {
+    window.location = '#{{ anchor }}'
+  };  
+  </script>
+{% endif %}
 
 </body>
 
