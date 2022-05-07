@@ -129,6 +129,14 @@ STATICFILES_DIRS = (
     os.path.join(BASE_DIR,'assets'),
     )
 
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+
+MEDIA_URL = '/media/'
+
+if DEBUG:
+    MEDIA_ROOT = os.path.join(BASE_DIR,'assets','media')
+else:
+    MEDIA_ROOT = os.path.join(BASE_DIR,'static','media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
