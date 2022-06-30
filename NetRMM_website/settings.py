@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'phonenumber_field',
     'frontend',
     'customers',
+    'blogs',
 ]
 
 MIDDLEWARE = [

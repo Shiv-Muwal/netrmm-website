@@ -5,10 +5,12 @@ __pycache__/
 
 # C extensions
 *.so
+*.DS_Store
 
 # Distribution / packaging
 .Python
 .vscode
+FlexStart/
 build/
 env/
 develop-eggs/
