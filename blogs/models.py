@@ -17,7 +17,7 @@ class Article(models.Model):
     Holds blog articles
     '''
     unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
-    author = models.OneToOneField(User, verbose_name='Author', on_delete=models.SET_NULL, blank=True, null=True)
+    author = models.ForeignKey(User, verbose_name='Author', on_delete=models.SET_NULL, blank=True, null=True)
     title = models.CharField(verbose_name='Title', max_length=100, unique=True)
     content = models.TextField(verbose_name='Content')
     banner = models.ImageField(verbose_name='banner',upload_to='banners/blogs', default='defaults/blog_default.png', validators=[validate_image])

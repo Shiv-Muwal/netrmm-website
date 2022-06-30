@@ -28,6 +28,6 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('customers/', include('customers.urls')),
     # Blog
-    # path('blog/', include('blog.urls')),
+    path('blog/', include('blogs.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
