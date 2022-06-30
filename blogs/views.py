@@ -10,7 +10,10 @@ def blog(request):
         'articles': articles
     }
     return render(request, 'blogs/blog.html', context)
-    # return HTTPResponse(articles)
 
 def article(request, slug):
-    pass
+    article = Article.objects.get(slug=slug)
+    context = {
+        'article': article
+    }
+    return render(request, 'blogs/article.html', context)
