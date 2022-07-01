@@ -14,7 +14,7 @@ def make_unpublished(modeladmin, request, queryset):
 
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
-    list_display = ('image_tag', 'title', 'created_at', 'published',)
+    list_display = ('image_tag', 'title', 'created_at', 'published', 'link',)
 
     actions = [make_unpublished, make_published,]
 
@@ -29,6 +29,6 @@ class ArticleAdmin(admin.ModelAdmin):
     def image_tag(self, obj):
         return format_html(f'<img src="{obj.banner.url}" style="height:10vh; border-radius: 5%;" />')
 
-    # def link(self, obj):
-    #     return format_html(f'<a href="{obj.url()}" target="_blank">Visit</a>')
+    def link(self, obj):
+        return format_html(f'<a href="{obj.url()}" target="_blank">Visit</a>')
 

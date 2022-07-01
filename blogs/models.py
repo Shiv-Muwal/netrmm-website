@@ -29,9 +29,9 @@ class Article(models.Model):
     def __str__(self):
         return f'{self.title}'
 
-    # def url(self):
-    #     self.link = reverse('content:movie',  kwargs={'slug':self.slug})
-    #     return self.link
+    def url(self):
+        self.link = reverse('blogs:article',  kwargs={'slug':self.slug})
+        return self.link
 
 
     def save(self, *args, **kwargs):
