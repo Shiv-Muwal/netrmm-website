@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'widget_tweaks',
     'django_countries',
     'phonenumber_field',
+    'ckeditor',
     'frontend',
     'customers',
     'blogs',

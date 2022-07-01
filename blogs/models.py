@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 import uuid
 from django.urls import reverse
 from django.core.exceptions import ValidationError
+from ckeditor.fields import RichTextField
 
 def validate_image(image):
     file_size = image.file.size
@@ -19,7 +20,7 @@ class Article(models.Model):
     unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     author = models.ForeignKey(User, verbose_name='Author', on_delete=models.SET_NULL, blank=True, null=True)
     title = models.CharField(verbose_name='Title', max_length=100, unique=True)
-    content = models.TextField(verbose_name='Content')
+    content = RichTextField(verbose_name='Content')
     banner = models.ImageField(verbose_name='banner',upload_to='banners/blogs', default='defaults/blog_default.webp', validators=[validate_image])
     created_at = models.DateTimeField(verbose_name='created_at', auto_now_add=True)
     slug = models.SlugField(verbose_name='slug', null=True, blank=True)
