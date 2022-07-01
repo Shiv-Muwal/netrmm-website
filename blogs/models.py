@@ -20,7 +20,7 @@ class Article(models.Model):
     author = models.ForeignKey(User, verbose_name='Author', on_delete=models.SET_NULL, blank=True, null=True)
     title = models.CharField(verbose_name='Title', max_length=100, unique=True)
     content = models.TextField(verbose_name='Content')
-    banner = models.ImageField(verbose_name='banner',upload_to='banners/blogs', default='defaults/blog_default.png', validators=[validate_image])
+    banner = models.ImageField(verbose_name='banner',upload_to='banners/blogs', default='defaults/blog_default.webp', validators=[validate_image])
     created_at = models.DateTimeField(verbose_name='created_at', auto_now_add=True)
     slug = models.SlugField(verbose_name='slug', null=True, blank=True)
     published = models.BooleanField(verbose_name='published', default=False)

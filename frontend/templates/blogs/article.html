@@ -36,7 +36,7 @@
             <article class="entry entry-single">
 
               <div class="entry-img">
-                <img src="assets/img/blog/blog-1.jpg" alt="" class="img-fluid">
+                <img src="{{article.banner.url}}" alt="" class="img-fluid">
               </div>
 
               <h2 class="entry-title">
@@ -52,7 +52,9 @@
               </div>
 
               <div class="entry-content">
-                {{article.content|safe}}
+                {% autoescape off %}
+                {{article.content}}
+                {% endautoescape %}
 
               </div>
 

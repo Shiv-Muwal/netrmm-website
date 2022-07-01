@@ -52,7 +52,9 @@
 
               <div class="entry-content">
                 <p>
-                  {{article.content}}
+                  {% autoescape off %}
+                {{article.content|truncatechars:200}}
+                {% endautoescape %}
                 </p>
                 <div class="read-more">
                   <a href="{% url 'blogs:article' slug=article.slug %}">Read More</a>
