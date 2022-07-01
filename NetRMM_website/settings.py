@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django_countries',
     'phonenumber_field',
     'ckeditor',
+    'profiles',
     'frontend',
     'customers',
     'blogs',
