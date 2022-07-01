@@ -4,6 +4,7 @@ Django==4.0.4
 django-ckeditor==6.4.2
 django-countries==7.3.2
 django-js-asset==2.0.0
+django-light==0.1.0.post3
 django-phonenumber-field==6.1.0
 django-widget-tweaks==1.4.12
 phonenumbers==8.12.47
