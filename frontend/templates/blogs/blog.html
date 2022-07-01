@@ -65,9 +65,38 @@
 
             <div class="blog-pagination">
               <ul class="justify-content-center">
-                <li><a href="#">1</a></li>
-                <li class="active"><a href="#">2</a></li>
-                <li><a href="#">3</a></li>
+                {% if articles.has_previous %}
+        <li><a href="{% url 'blogs:blog' %}">
+            <i class="bi bi-skip-start-fill"></i>
+        </a>
+      </li>
+
+        <li><a href="?page={{articles.previous_page_number}}">
+          <i class="bi bi-caret-left-fill"></i>
+          </a>
+        </li>
+        {% endif %}
+
+        {% for num in articles.paginator.page_range %}
+
+        {% if articles.number == num %}
+        <li class="active"><a href="?page={{num}}">{{num}}</a></li>
+        {% elif num > articles.number|add:'-3' and num < articles.number|add:'3' %} 
+                
+        <li><a href="?page={{num}}">{{num}}</a></li>
+        {% endif %}
+
+        {% endfor %}
+
+        {% if articles.has_next %}
+        <li><a href="?page={{articles.next_page_number}}">
+            <i class="bi bi-caret-right-fill"></i>
+        </a></li>
+
+        <li><a href="?page={{articles.paginator.num_pages}}">
+            <i class="bi bi-skip-end-fill"></i>
+        </a></li>
+        {% endif %}
               </ul>
             </div>
 
