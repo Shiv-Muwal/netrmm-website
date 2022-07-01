@@ -75,16 +75,17 @@
             </article><!-- End blog entry -->
 
             <div class="blog-author d-flex align-items-center">
-              <img src="assets/img/blog/blog-author.jpg" class="rounded-circle float-left" alt="">
+              <img src="{{article.author.profile.picture.url}}" class="rounded-circle float-left" alt="">
               <div>
-                <h4>{{article.author}}</h4>
+                <h4>{{article.author.get_full_name}}</h4>
                 <div class="social-links">
-                  <a href="https://twitters.com/#"><i class="bi bi-twitter"></i></a>
+                  <!-- <a href="https://twitters.com/#"><i class="bi bi-twitter"></i></a>
                   <a href="https://facebook.com/#"><i class="bi bi-facebook"></i></a>
-                  <a href="https://instagram.com/#"><i class="biu bi-instagram"></i></a>
+                  <a href="https://instagram.com/#"><i class="biu bi-instagram"></i></a> -->
+                  {{article.author.profile.designation}}
                 </div>
                 <p>
-                  Itaque quidem optio quia voluptatibus dolorem dolor. Modi eum sed possimus accusantium. Quas repellat voluptatem officia numquam sint aspernatur voluptas. Esse et accusantium ut unde voluptas.
+                  {{article.author.profile.bio}}
                 </p>
               </div>
             </div><!-- End blog author bio -->
