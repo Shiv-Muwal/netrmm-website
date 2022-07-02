@@ -75,6 +75,11 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                # Custom context processors
+                'globals.context_processors.global_values',
+                'globals.context_processors.selected_settings',
+
             ],
         },
     },
@@ -147,3 +152,8 @@ else:
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+with open(os.path.join(BASE_DIR, 'VERSION')) as v_file:
+    APP_VERSION_NUMBER = v_file.read()
+    print(f'App version : {APP_VERSION_NUMBER}')
+
