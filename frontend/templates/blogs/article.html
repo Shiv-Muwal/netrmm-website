@@ -59,16 +59,16 @@
               </div>
 
               <div class="entry-footer">
-                <i class="bi bi-folder"></i>
+                <!-- <i class="bi bi-folder"></i>
                 <ul class="cats">
                   <li><a href="#">Business</a></li>
-                </ul>
+                </ul> -->
 
                 <i class="bi bi-tags"></i>
                 <ul class="tags">
-                  <li><a href="#">Creative</a></li>
-                  <li><a href="#">Tips</a></li>
-                  <li><a href="#">Marketing</a></li>
+                  {% for tag in article.tags.all %}
+                  <li><a href="{% url 'blogs:blog' %}?tag={{tag.slug}}">{{tag.name}}</a></li>
+                  {% endfor %}
                 </ul>
               </div>
 

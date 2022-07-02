@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Article
+from .models import Article, Tag
 
 # Register your models here.
 @admin.action(description='Publish selected')
@@ -32,3 +32,13 @@ class ArticleAdmin(admin.ModelAdmin):
     def link(self, obj):
         return format_html(f'<a href="{obj.url()}" target="_blank">Visit</a>')
 
+@admin.register(Tag)
+class TagAdmin(admin.ModelAdmin):
+    list_display = ('name', 'slug', 'created_at',)
+
+    search_fields = ('name',)
+
+    list_per_page = 10
+
+    # def link(self, obj):
+    #     return format_html(f'<a href="{obj.url()}" target="_blank">Visit</a>')

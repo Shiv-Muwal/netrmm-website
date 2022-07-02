@@ -19,7 +19,12 @@
           <li><a href="{% url 'homepage' %}">Home</a></li>
           <li>Blog</li>
         </ol>
-        <h2>Blog</h2>
+        <h2>
+          Blog
+          {% if tag %}
+          : {{tag.name}}
+          {% endif %}
+        </h2>
 
       </div>
     </section><!-- End Breadcrumbs -->
@@ -58,6 +63,15 @@
                   <a href="{% url 'blogs:article' slug=article.slug %}">Read More</a>
                 </div>
               </div>
+              <br>
+              <div class="entry-footer">
+                <i class="bi bi-tags"></i>
+                <ul class="tags">
+                  {% for tag in article.tags.all %}
+                  <li><a href="?tag={{tag.slug}}">{{tag.name}}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
 
             </article><!-- End blog entry -->
             {% endfor %}
@@ -66,12 +80,12 @@
             <div class="blog-pagination">
               <ul class="justify-content-center">
                 {% if articles.has_previous %}
-        <li><a href="{% url 'blogs:blog' %}">
+        <li><a href="{% url 'blogs:blog' %}{% if tag %}?tag={{tag.slug}}{% endif %}">
             <i class="bi bi-skip-start-fill"></i>
         </a>
       </li>
 
-        <li><a href="?page={{articles.previous_page_number}}">
+        <li><a href="?page={{articles.previous_page_number}}{% if tag %}&tag={{tag.slug}}{% endif %}">
           <i class="bi bi-caret-left-fill"></i>
           </a>
         </li>
@@ -80,20 +94,20 @@
         {% for num in articles.paginator.page_range %}
 
         {% if articles.number == num %}
-        <li class="active"><a href="?page={{num}}">{{num}}</a></li>
+        <li class="active"><a href="?page={{num}}{% if tag %}&tag={{tag.slug}}{% endif %}">{{num}}</a></li>
         {% elif num > articles.number|add:'-3' and num < articles.number|add:'3' %} 
                 
-        <li><a href="?page={{num}}">{{num}}</a></li>
+        <li><a href="?page={{num}}{% if tag %}&tag={{tag.slug}}{% endif %}">{{num}}</a></li>
         {% endif %}
 
         {% endfor %}
 
         {% if articles.has_next %}
-        <li><a href="?page={{articles.next_page_number}}">
+        <li><a href="?page={{articles.next_page_number}}{% if tag %}&tag={{tag.slug}}{% endif %}">
             <i class="bi bi-caret-right-fill"></i>
         </a></li>
 
-        <li><a href="?page={{articles.paginator.num_pages}}">
+        <li><a href="?page={{articles.paginator.num_pages}}{% if tag %}&tag={{tag.slug}}{% endif %}">
             <i class="bi bi-skip-end-fill"></i>
         </a></li>
         {% endif %}
