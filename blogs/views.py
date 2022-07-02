@@ -31,7 +31,10 @@ def blog(request):
     return render(request, 'blogs/blog.html', context)
 
 def article(request, slug):
-    article = Article.objects.get(slug=slug)
+    try:
+        article = Article.objects.get(slug=slug, published=True)
+    except:
+        article = None
     tags = Tag.objects.all()
     context = {
         'article': article,
