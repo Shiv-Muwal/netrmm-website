@@ -29,5 +29,7 @@ urlpatterns = [
     path('customers/', include('customers.urls')),
     # Blog
     path('blog/', include('blogs.urls')),
+    # Docs
+    path('docs/', include('documentation.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

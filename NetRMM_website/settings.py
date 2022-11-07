@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'frontend',
     'customers',
     'blogs',
+    'documentation',
 ]
 
 MIDDLEWARE = [
