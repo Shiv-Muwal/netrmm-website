@@ -27,6 +27,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage, name='homepage'),
     path('customers/', include('customers.urls')),
+    
+    
+    # About
+    path('about/', views.about, name='about'),
     # Blog
     path('blog/', include('blogs.urls')),
     # Docs

@@ -1,0 +1,55 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% include 'common/head.html' %}
+
+<body>
+
+  {% include 'common/header.html' %}
+
+  
+  <main id="main">
+    
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about mt-5">
+
+        <div class="container" data-aos="fade-up">
+          <div class="row gx-0">
+  
+            <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200">
+              <div class="content">
+                <h3>Who We Are</h3>
+                <!-- <h2>Expedita voluptas omnis cupiditate totam eveniet nobis sint iste. Dolores est repellat corrupti reprehenderit.</h2> -->
+                <p>
+                  NetRMM is a technology startup building a first of its kind Artificial Intelligence powered remote IT monitoring and management platform. netRMM aims to offer an all-in-one remote monitoring and management platform that combines powerful, time-saving functionality with an intuitive, easy-to-use UI that MSPs (Managed Services Providers) and IT professionals love to use. netRMM would increase the business efficiency by combining monitoring, alerting, patching, integrated antivirus, backup, and IT automation all within a single pane of glass.
+                  NetRMM is committed to build high-performance, scalable, secure, and easy-to-use IT management platforms that monitor, remediate, and enable MSPs and IT professionals to deliver business continuity and drive profitability. Our user experience was designed from the ground up to lower the costs of onboarding new users and leverage the power of AI with automation to deliver a modern IT management experience.
+                </p>
+                <div class="text-center text-lg-start">
+                  <a href="#contact" class="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center">
+                    <span>Get Started</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+  
+            <div class="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="200">
+              <img src="{% static 'img/about.jpg' %}" class="img-fluid" alt="">
+            </div>
+  
+          </div>
+        </div>
+  
+      </section><!-- End About Section -->
+
+  </main><!-- End #main -->
+
+  {% include 'common/footer.html' %}
+
+  {% include 'common/vendor_js.html' %}
+
+</body>
+
+</html>
