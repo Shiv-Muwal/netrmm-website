@@ -26,7 +26,7 @@ admin.site.index_title = "Welcome to NetRMM Website Admin"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage, name='homepage'),
-    path('customers/', include('customers.urls')),
+    path('customers/',include('customers.urls')),
     
     
     # About

@@ -22,6 +22,7 @@ class Customer(models.Model):
     bracket = models.CharField(verbose_name='bracket', choices=BRACKET_CHOICES, max_length=25, default='msp')
     
     email = models.EmailField(verbose_name='Email')
+    email_verified = models.BooleanField(verbose_name="Email Verified",default=False)
     address = models.TextField(verbose_name='Address', blank=True)
     country = CountryField()
     phone_number = PhoneNumberField(verbose_name='Contact no.')

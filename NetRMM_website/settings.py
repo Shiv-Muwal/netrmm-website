@@ -13,6 +13,10 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 from pathlib import Path
 import os
 
+import django
+from django.utils.encoding import force_str
+django.utils.encoding.force_text = force_str
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -46,9 +50,9 @@ INSTALLED_APPS = [
     'globals',
     'profiles',
     'frontend',
-    'customers',
     'blogs',
     'documentation',
+    'customers'
     
 ]
 
@@ -89,6 +93,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'NetRMM_website.wsgi.application'
 
+
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'madbrand.dev@gmail.com'
+EMAIL_HOST_PASSWORD = 'qudunlioodwlszco'
+EMAIL_PORT = 587
 
 # Database
 # https://docs.djangoproject.com/en/4.0/ref/settings/#databases
@@ -153,12 +163,7 @@ else:
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'smtp.gmail.com'
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# EMAIL_HOST_USER = 'madbrand.dev@gmail.com'
-# EMAIL_HOST_PASSWORD = '#007Mady'
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

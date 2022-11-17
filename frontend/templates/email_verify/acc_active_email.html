@@ -1,0 +1,14 @@
+{% autoescape off %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include 'common/head.html' %}
+</head>
+<body>
+    <p class="display-5">Hi {{ user.firstname }},</p>
+    Please click on the link to confirm your registration,
+    http://{{ domain }}{% url 'customers:activate' uidb64=uid token=token %}
+</body>
+</html>
+{% endautoescape %}
