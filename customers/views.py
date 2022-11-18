@@ -37,7 +37,7 @@ def add_customer(request):
             )
             email.content_subtype = "html" # this is the crucial part 
             email.send()
-            return HttpResponse('Please confirm your email address to complete the registration')
+            return render(request,'email_verify/email_sent.html')
             
     context = {
                 'form': form,
@@ -55,6 +55,6 @@ def activate(request, uidb64, token):
         user.save()
         
         # return redirect('home')
-        return HttpResponse('Thank you for your email confirmation. Now you can login your account.')
+        return render(request,'email_verify/email_activate.html')
     else:
         return HttpResponse('Activation link is invalid!')
