@@ -27,7 +27,7 @@ class Document(models.Model):
     created_at = models.DateTimeField(verbose_name='created_at', auto_now_add=True)
     slug = models.SlugField(verbose_name='slug', null=True, blank=True)
     tags = models.ManyToManyField(Tag, verbose_name='Tags', blank=True)
-    category = models.ForeignKey(Category, verbose_name='Document Category', on_delete=models.CASCADE)
+    category = models.ForeignKey(Category, verbose_name='Document Category', on_delete=models.CASCADE,null=True,blank=True)
     published = models.BooleanField(verbose_name='published', default=False)
     
     def __str__(self):

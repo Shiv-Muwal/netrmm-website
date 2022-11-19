@@ -38,12 +38,16 @@
 
 
               <h2 class="entry-title">
-                <a href="{% url 'docs:document_view' cat=document.category.slug doc=document.slug %}">{{document.title}}</a>
+                {% if document.category is none %}
+                  <a href="{% url 'docs:document_view' cat='-' doc=document.slug %}">{{document.title}}</a>
+                {% else %}
+                  <a href="{% url 'docs:document_view' cat=document.category.slug doc=document.slug %}">{{document.title}}</a>
+                {% endif %}
               </h2>
 
               <div class="entry-meta">
                 <ul>
-                  <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a><time datetime="2020-01-01">{{ article.created_at }}</time></a></li>
+                  <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a><time datetime="2020-01-01">{{ document.created_at }}</time></a></li>
                 </ul>
               </div>
 
@@ -52,7 +56,11 @@
                 {{document.content|striptags|safe|truncatechars:200}}
                 </p>
                 <div class="read-more">
+                  {% if document.category is none %}
+                  <a href="{% url 'docs:document_view' cat='-' doc=document.slug %}">Read More</a>
+                  {% else %}
                   <a href="{% url 'docs:document_view' cat=document.category.slug doc=document.slug %}">Read More</a>
+                  {% endif %}
                 </div>
               </div>
               <br>

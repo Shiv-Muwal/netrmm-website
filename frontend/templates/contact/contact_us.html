@@ -13,9 +13,9 @@
     .imp{
         color: red;
     }
-    .tab {
+    /*.tab {
         display: none;
-      }
+      }*/
       /* Make circles that indicate the steps of the form: */
     
       .step {
@@ -216,22 +216,23 @@
               </form>
               
               </div>
-              <div class="tab">
+              <!-- <div class="tab">
 
-              </div>
+              </div> -->
               
               <div class="row mt-3">
                 <div class="col-md">
-                    <button class="btn btn-secondary w-100 text-white" style="background-color: #5969f3; border-color: #5969f3;" type="button" id="prevBtn" onclick="nextPrev(-1)"><i class="bi bi-chevron-left me-2"></i> Back</button>
+                    <!-- <button class="btn btn-secondary w-100 text-white" style="background-color: #5969f3; border-color: #5969f3;" type="button" id="prevBtn" onclick="nextPrev(-1)"><i class="bi bi-chevron-left me-2"></i> Back</button> -->
                 </div>
                 <div class="col-md">
-                    <button class="btn btn-primary w-100 text-white shadow" style="background-color: #5969f3; border-color: #5969f3;" type="button" id="nextBtn" onclick="nextPrev(1)">Next <i class="bi bi-chevron-right ms-2"></i></button>
+                  <!-- onclick="nextPrev(1)" -->
+                    <button class="btn btn-primary w-100 text-white shadow" style="background-color: #5969f3; border-color: #5969f3;" type="button" onclick="submit_form()" id="nextBtn" >Next <i class="bi bi-chevron-right ms-2"></i></button>
                 </div>
               </div>
-              <div style="text-align:center;margin-top:40px;">
+              <!-- <div style="text-align:center;margin-top:40px;">
                 <span class="step"></span>
                 <span class="step"></span>  
-              </div>
+              </div> -->
   
             </div>
   
@@ -247,7 +248,10 @@
 
   {% include 'common/vendor_js.html' %}
   <script>
-  
+    function submit_form(){
+      document.getElementById("regForm").submit();
+    }
+{/*   
     window.setTimeout(function() {
         const target = document.getElementById("prompts");
         target.style.opacity = '0'
@@ -325,7 +329,7 @@
       }
       //... and adds the "active" class on the current step:
       x[n].className += " active";
-    }
+    } */}
     </script>
 </body>
 

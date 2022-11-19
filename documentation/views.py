@@ -31,7 +31,10 @@ def all_docs(request):
     return render(request,'docs/all_docs.html',context)
 
 def document_view(request,cat,doc):
-    document = Document.objects.get(slug=doc,category__slug=cat)
+    if cat == '-':
+        document = Document.objects.get(slug=doc)
+    else:
+        document = Document.objects.get(slug=doc,category__slug=cat)
     categories = Category.objects.all()
     tags = Tag.objects.all()
     
