@@ -24,8 +24,13 @@
         <div class="row gy-4">
           <div class="col-lg-5 col-md-12 footer-info">
             <a href="" class="logo d-flex align-items-center">
-              <img src="{% static 'media/logos/netrmm_logo.png' %}" alt="">
+              {% if global.show_logo == True %}
+              <img src="{{global.logo.url}}" alt="">
+              {% endif %}
+              
+              {% if global.show_name == True %}
               <span>NetRMM</span>
+              {% endif %}
             </a>
             <!-- <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta donna mare fermentum iaculis eu non diam phasellus.</p> -->
             <div class="social-links mt-3">
@@ -58,10 +63,9 @@
           <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
             <h4>Contact Us</h4>
             <p>
-              651 N Broad St, Middletown, <br>
-              DE 19709, United States <br>
-              <strong>Phone:</strong> +1 302-261-2616<br>
-              <strong>Email:</strong> saras@netrmm.com<br>
+              {{ global.address|linebreaksbr }} <br>
+              <strong>Phone:</strong> {{global.contact_numbers}}<br>
+              <strong>Email:</strong> {{global.email}}<br>
             </p>
 
           </div>
