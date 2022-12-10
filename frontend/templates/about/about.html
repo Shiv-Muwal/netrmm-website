@@ -22,12 +22,13 @@
               <div class="content">
                 <h3>Who We Are</h3>
                 <!-- <h2>Expedita voluptas omnis cupiditate totam eveniet nobis sint iste. Dolores est repellat corrupti reprehenderit.</h2> -->
-                <p>
-                  NetRMM is a technology startup building a first of its kind Artificial Intelligence powered remote IT monitoring and management platform. netRMM aims to offer an all-in-one remote monitoring and management platform that combines powerful, time-saving functionality with an intuitive, easy-to-use UI that MSPs (Managed Services Providers) and IT professionals love to use. netRMM would increase the business efficiency by combining monitoring, alerting, patching, integrated antivirus, backup, and IT automation all within a single pane of glass.
-                  NetRMM is committed to build high-performance, scalable, secure, and easy-to-use IT management platforms that monitor, remediate, and enable MSPs and IT professionals to deliver business continuity and drive profitability. Our user experience was designed from the ground up to lower the costs of onboarding new users and leverage the power of AI with automation to deliver a modern IT management experience.
+                <p class='text-justify'>
+                  {% autoescape off %}
+                  {{global.description}}
+                  {% endautoescape %}
                 </p>
                 <div class="text-center text-lg-start">
-                  <a href="#contact" class="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center">
+                  <a href="{% url 'customers:add_customer' %}" class="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center">
                     <span>Get Started</span>
                     <i class="bi bi-arrow-right"></i>
                   </a>
