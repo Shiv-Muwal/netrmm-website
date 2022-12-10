@@ -4,8 +4,14 @@
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
       <a href="{% url 'homepage' %}" class="logo d-flex align-items-center">
-        <img src="{% static 'media/logos/netrmm_logo.png' %}" alt="">
+        {% if global.show_logo == True %}
+        <img src="{{global.logo.url}}" alt="">
+        {% endif %}
+        
+        {% if global.show_name == True %}
         <span>NetRMM</span>
+        {% endif %}
+          
       </a>
 
       <nav id="navbar" class="navbar">
