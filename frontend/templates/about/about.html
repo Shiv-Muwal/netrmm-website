@@ -1,5 +1,4 @@
 {% load static %}
-{% load widget_tweaks %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,9 +10,22 @@
 
   
   <main id="main">
+    <section class="breadcrumbs">
+      <div class="container">
+
+        <ol>
+          <li><a href="{% url 'homepage' %}">Home</a></li>
+          <li>About</li>
+        </ol>
+        <h2>
+          About Us
+        </h2>
+
+      </div>
+    </section>
     
     <!-- ======= About Section ======= -->
-    <section id="about" class="about mt-5">
+    <section id="about" class="about ">
 
         <div class="container" data-aos="fade-up">
           <div class="row gx-0">

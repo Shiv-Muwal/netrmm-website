@@ -28,7 +28,10 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('customers/',include('customers.urls')),
     
-    
+    # Terms of Service
+    path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
+    # Privacy Policy
+    path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
     # About
     path('about/', views.about, name='about'),
     # Blog
