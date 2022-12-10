@@ -38,5 +38,7 @@ urlpatterns = [
     path('blog/', include('blogs.urls')),
     # Docs
     path('docs/', include('documentation.urls')),
+    # Ckeditor
+    path('ckeditor/', include('ckeditor_uploader.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

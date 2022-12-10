@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'django_countries',
     'phonenumber_field',
     'ckeditor',
+    'ckeditor_uploader',
     'globals',
     'profiles',
     'frontend',
@@ -152,7 +153,7 @@ STATICFILES_DIRS = (
     )
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-
+CKEDITOR_UPLOAD_PATH = 'docs/'
 MEDIA_URL = '/media/'
 
 if DEBUG:

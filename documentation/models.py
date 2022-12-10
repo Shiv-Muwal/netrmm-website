@@ -2,7 +2,7 @@ from django.db import models
 import uuid
 from django.utils.text import slugify
 from django.contrib.auth.models import User
-from ckeditor.fields import RichTextField
+from ckeditor_uploader.fields import RichTextUploadingField
 from blogs.models import Tag
 
 # Create your models here.
@@ -23,7 +23,7 @@ class Category(models.Model):
 class Document(models.Model):
     unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     title = models.CharField(verbose_name='Title', max_length=100, unique=True)
-    content = RichTextField(verbose_name='Content')
+    content = RichTextUploadingField(verbose_name='Content')
     created_at = models.DateTimeField(verbose_name='created_at', auto_now_add=True)
     slug = models.SlugField(verbose_name='slug', null=True, blank=True)
     tags = models.ManyToManyField(Tag, verbose_name='Tags', blank=True)
