@@ -35,7 +35,11 @@
   </section><!-- End Hero -->
 
   <main id="main">
-    
+      <style>
+        .margin-bottom{
+          margin-bottom: 3rem;
+        }
+      </style>
 
     <!-- ======= Values Section ======= -->
     <section id="values" class="values">
@@ -47,16 +51,17 @@
           <p>Explore the NetRMM platform</p>
         </header>
 
-        <div class="row">
+        <div class="row mb-2">
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div class="box">
               <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
               <h3>Pro-active Monitoring & Management</h3>
-              <p>
+              <p class="margin-bottom">
                 Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
-Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+                Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
@@ -64,9 +69,10 @@ Create custom alerts, automatically generate notifications and log tickets. Trou
             <div class="box">
               <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
               <h3>Secure Remote Access</h3>
-              <p>
+              <p class="margin-bottom">
                 Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
@@ -74,14 +80,51 @@ Create custom alerts, automatically generate notifications and log tickets. Trou
             <div class="box">
               <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
               <h3>IT Automation & Scripts</h3>
-              <p>
+              <p class="margin-bottom">
                 Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
         </div>
+        <div class="row">
 
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="box">
+              <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
+              <h3>Pro-active Monitoring & Management</h3>
+              <p class="margin-bottom">
+                Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
+                Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="400">
+            <div class="box">
+              <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
+              <h3>Secure Remote Access</h3>
+              <p class="margin-bottom">
+                Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="600">
+            <div class="box">
+              <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
+              <h3>IT Automation & Scripts</h3>
+              <p class="margin-bottom">
+                Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </section><!-- End Values Section -->

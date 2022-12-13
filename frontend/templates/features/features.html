@@ -1,0 +1,122 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% include 'common/head.html' %}
+
+<body>
+
+  {% include 'common/header.html' %}
+
+  
+  
+  <main id="main">
+    
+    <section id="contact" class="contact mt-3">
+        <style>
+            .margin-bottom{
+              margin-bottom: 3rem;
+            }
+        </style>
+        <div class="container" data-aos="fade-up">
+            <section id="values" class="values">
+
+                <div class="container" data-aos="fade-up">
+          
+                  <header class="section-header">
+                    <h2>Highlights</h2>
+                    <p>Features Page</p>
+                  </header>
+          
+                  <div class="row mb-2">
+          
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                      <div class="box">
+                        <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
+                        <h3>Pro-active Monitoring & Management</h3>
+                        <p class="margin-bottom">
+                          Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
+                          Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                    <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="400">
+                      <div class="box">
+                        <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
+                        <h3>Secure Remote Access</h3>
+                        <p class="margin-bottom">
+                          Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                    <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="600">
+                      <div class="box">
+                        <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
+                        <h3>IT Automation & Scripts</h3>
+                        <p class="margin-bottom">
+                          Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                  </div>
+                  <div class="row">
+          
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                      <div class="box">
+                        <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
+                        <h3>Pro-active Monitoring & Management</h3>
+                        <p class="margin-bottom">
+                          Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
+                          Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                    <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="400">
+                      <div class="box">
+                        <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
+                        <h3>Secure Remote Access</h3>
+                        <p class="margin-bottom">
+                          Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                    <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="600">
+                      <div class="box">
+                        <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
+                        <h3>IT Automation & Scripts</h3>
+                        <p class="margin-bottom">
+                          Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
+                        </p>
+                        <a href="" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+                      </div>
+                    </div>
+          
+                  </div>
+                </div>
+          
+              </section><!-- End Values Section -->
+          
+        </div>
+  
+      </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+
+  {% include 'common/footer.html' %}
+
+  {% include 'common/vendor_js.html' %}
+  
+</body>
+
+</html>

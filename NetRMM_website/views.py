@@ -5,6 +5,9 @@ from customers.forms import CustomerForm
 def homepage(request):
     return render(request, 'homepage/index.html')
 
+def features(request):
+    return render(request, 'features/features.html')
+
 def about(request):
     return render(request,"about/about.html")
 
