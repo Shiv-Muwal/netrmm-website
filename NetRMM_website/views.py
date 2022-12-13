@@ -8,6 +8,9 @@ from django.core.paginator import Paginator
 def homepage(request):
     return render(request, 'homepage/index.html')
 
+def buildwithnetrmm(request):
+    return render(request, 'buildwithnetrmm/buildwithus.html')
+
 def releasenotes(request):
     if 'tag' in request.GET:
         try:
