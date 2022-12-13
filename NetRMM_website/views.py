@@ -11,6 +11,9 @@ def homepage(request):
 def buildwithnetrmm(request):
     return render(request, 'buildwithnetrmm/buildwithus.html')
 
+def pricing(request):
+    return render(request, 'pricing/pricing.html')
+
 def releasenotes(request):
     if 'tag' in request.GET:
         try:

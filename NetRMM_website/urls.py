@@ -28,6 +28,8 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('customers/',include('customers.urls')),
     
+    # Pricing
+    path('pricing/', views.pricing, name='pricing'),
     # Build With Us
     path('buildwithnetrmm/', views.buildwithnetrmm, name='buildwithnetrmm'),
     # Release Notes
