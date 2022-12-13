@@ -28,7 +28,9 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('customers/',include('customers.urls')),
     
-    # Terms of Service
+    # Release Notes
+    path('releasenotes/', views.releasenotes, name='releasenotes'),
+    # Features
     path('features/', views.features, name='features'),
     # Terms of Service
     path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
