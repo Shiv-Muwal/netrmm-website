@@ -5,6 +5,7 @@ from blogs.models import Article, Tag
 # Pagination
 from django.core.paginator import Paginator
 
+
 def homepage(request):
     return render(request, 'homepage/index.html')
 
@@ -13,6 +14,8 @@ def buildwithnetrmm(request):
 
 def pricing(request):
     return render(request, 'pricing/pricing.html')
+
+
 
 def releasenotes(request):
     if 'tag' in request.GET:
@@ -48,3 +51,6 @@ def privacy_policy(request):
 
 def terms_of_service(request):
     return render(request,"legal_pages/terms_of_service.html")
+
+def security(request):
+    return render(request,"legal_pages/security.html")

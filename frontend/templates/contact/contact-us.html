@@ -36,10 +36,10 @@
       .step.finish {
         background-color: #5969f3;
         opacity: 1;
-      }
+      }*/
       .alert{
         transition: opacity 1s;
-      }*/
+      }
       
   </style>
   
@@ -124,93 +124,39 @@
   
                 </div>
               </form> -->
-              {% if form.errors %}
-                  {% for field in form %}
-                    {% for error in field.errors %}
-                      <div class="alert alert-danger" id="prompts">
-                      <strong>{{ error|escape }}</strong>
-                      </div>
-                    {% endfor %}
-                  {% endfor %}
-  
-                {% for error in form.non_field_errors %}
-                  <div class="alert alert-danger" id="prompts">
-                  <strong>{{ error|escape }}</strong>
-                  </div>
-                {% endfor %}
-  
-                {% endif %}
+              {% include 'common/messages.html' %}
               <div class="tab fw-bold">
                 
-              <form id="regForm" action="{% url 'customers:add_customer' %}" method="post">
+              <form id="regForm" action="{% url 'customers:contact_us' %}" method="post">
                 {% csrf_token %}
-                <div class="row mt-1">
-                  <div class="col-md">
-                    <label for="{{ form.firstname.id_for_label  }}">First Name <span class='imp'>*</span></label>
-                  {% render_field form.firstname class+="form-control validate" %}
-                  </div>
-                  <div class="col-md">
-                  <label for="{{ form.lastname.id_for_label  }}">Last Name <span class='imp'>*</span></label>
-                  {% render_field form.lastname class+="form-control validate" %}
+                <div class="row row-cols-1">
+                 <div class="col mt-1">
+                    <label for="{{ form.name.id_for_label  }}">Name <span class='imp'>*</span></label>
+                  {% render_field form.name class+="form-control" %}
                   </div>
                 </div>
   
-                <div class="row mt-1">
-                  <div class="col-md">
+                <div class="row row-cols-1">
+                  <div class="col mt-1">
                     <label for="{{ form.company_name.id_for_label  }}">Company Name <span class='imp'>*</span></label>
-                  {% render_field form.company_name class+="form-control validate" %}
-                  </div>
-  
-                  <div class="col-md">
-                    <label for="{{ form.bracket.id_for_label  }}">Type</label>
-                    {% render_field form.bracket class+="form-select validate" %}
-                 </div>
-  
+                  {% render_field form.company_name class+="form-control" %}
+                  </div>  
                 </div>
   
-                <div class="row mt-1">
-                  <div class="col-md">
+                <div class="row row-cols-1">
+                  <div class="mt-1">
                     <label for="{{ form.email.id_for_label  }}">Email <span class='imp'>*</span></label>
-                    {% render_field form.email class+="form-control validate" %}
+                    {% render_field form.email class+="form-control" %}
                     </div>
                   
-                    <div class="col-md">
+                    <div class="mt-1">
                       <label for="{{ form.phone_number.id_for_label  }}">Contact Number <span class='imp'>*</span></label>
-                      {% render_field form.phone_number class+="form-control validate" %}
+                      {% render_field form.phone_number class+="form-control" %}
                     </div>
-                </div>
-  
-                <div class="row mt-1">
-                  <div class="col-md">
-                    <label for="{{ form.address.id_for_label  }}">Address</label>
-                    {% render_field form.address rows="3" class+="form-control validate" %}
-                </div>
-            
-                </div>
-  
-                <div class="row mt-1">
-                  <div class="col-md">
-                    <label for="{{ form.country.id_for_label  }}">Country</label>
-                    {% render_field form.country class+="form-select validate" %}
-                  </div>
-  
-                  <div class="col-md">
-                    <label for="{{ form.contact_mode.id_for_label  }}">Contact Mode</label>
-                    {% render_field form.contact_mode class+="form-select validate" %}
-                  </div>
-            
-                </div>
-  
-                <div class="row mt-1">
-                  <div class="col-md">
-                    <label for="{{ form.number_of_devices.id_for_label  }}">No. of Devices <span class='imp'>*</span></label>
-                    {% render_field form.number_of_devices class+="form-control validate" %}
-                  </div>
-  
-                  <div class="col-md">
-                    <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name</label>
-                    {% render_field form.subdomain class+="form-control" %}
-                  </div>
+                    <div class="mt-1">
+                        <label for="{{ form.message.id_for_label  }}">Message <span class='imp'>*</span></label>
+                        {% render_field form.message class+="form-control" rows=4 %}
+                    </div>
                 </div>
                 
               </form>
@@ -251,13 +197,14 @@
     function submit_form(){
       document.getElementById("regForm").submit();
     }
-{/*   
+{   
     window.setTimeout(function() {
         const target = document.getElementById("prompts");
-        target.style.opacity = '0'
+        target.style.opacity = '0';
         // If you want to remove it from the page after the fadeout
         target.addEventListener('transitionend', () => target.remove());
     }, 3000);
+    /*
     var currentTab = 0; // Current tab is set to be the first tab (0)
     showTab(currentTab); // Display the current tab
     

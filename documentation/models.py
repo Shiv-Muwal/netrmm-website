@@ -29,7 +29,7 @@ class Document(models.Model):
     tags = models.ManyToManyField(Tag, verbose_name='Tags', blank=True)
     category = models.ForeignKey(Category, verbose_name='Document Category', on_delete=models.CASCADE,null=True,blank=True)
     published = models.BooleanField(verbose_name='published', default=False)
-    
+    sequence = models.IntegerField(verbose_name='Sequence Number')
     def __str__(self):
         return f'{self.title}'
     

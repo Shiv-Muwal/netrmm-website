@@ -34,7 +34,11 @@
               <div class="content">
                 <!-- <h2>Expedita voluptas omnis cupiditate totam eveniet nobis sint iste. Dolores est repellat corrupti reprehenderit.</h2> -->
                 <p>
-                  {{global.terms_of_service|linebreaks}}
+
+                  {% autoescape off %}
+                    {{global.terms_of_service}}                    
+                  {% endautoescape %}
+                  
                 </p>
               </div>
             </div>

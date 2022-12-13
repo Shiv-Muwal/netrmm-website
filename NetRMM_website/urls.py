@@ -26,7 +26,8 @@ admin.site.index_title = "Welcome to NetRMM Website Admin"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage, name='homepage'),
-    path('customers/',include('customers.urls')),
+    path('',include('customers.urls')),
+    
     
     # Pricing
     path('pricing/', views.pricing, name='pricing'),
@@ -36,6 +37,8 @@ urlpatterns = [
     path('releasenotes/', views.releasenotes, name='releasenotes'),
     # Features
     path('features/', views.features, name='features'),
+    # Security
+    path('security/', views.security, name='security'),
     # Terms of Service
     path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
     # Privacy Policy

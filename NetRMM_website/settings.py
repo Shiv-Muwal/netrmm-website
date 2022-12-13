@@ -172,3 +172,11 @@ with open(os.path.join(BASE_DIR, 'VERSION')) as v_file:
     APP_VERSION_NUMBER = v_file.read()
     print(f'App version : {APP_VERSION_NUMBER}')
 
+from django.contrib.messages import constants as messages
+MESSAGE_TAGS = {
+    messages.DEBUG: 'alert-info',
+    messages.INFO: 'alert-info',
+    messages.SUCCESS: 'alert-success',
+    messages.WARNING: 'alert-warning',
+    messages.ERROR: 'alert-danger',
+}

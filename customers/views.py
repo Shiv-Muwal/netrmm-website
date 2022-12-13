@@ -1,8 +1,9 @@
 from django.shortcuts import render, reverse, redirect
-from .models import Customer
-from .forms import CustomerForm
+from .models import Customer,ContactUs
+from .forms import CustomerForm,contactForm
 from django.contrib.auth.decorators import login_required
 
+from django.contrib import messages
 
 from django.http import HttpResponse
 from django.contrib.sites.shortcuts import get_current_site
@@ -42,7 +43,7 @@ def add_customer(request):
     context = {
                 'form': form,
                 }
-    return render(request, 'contact/contact_us.html', context)
+    return render(request, 'contact/get-started.html', context)
 
 def activate(request, uidb64, token):
     try:
@@ -58,3 +59,23 @@ def activate(request, uidb64, token):
         return render(request,'email_verify/email_activate.html')
     else:
         return HttpResponse('Activation link is invalid!')
+
+def contact_us(request):
+    form = contactForm()
+    if request.method == 'POST':
+        form = contactForm(request.POST)
+        if form.is_valid():
+            customer = form.save(commit=False)
+            customer.save()
+            messages.success(request,"Contact Request Recieved.")
+            return redirect('customers:contact_us')
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request,form.fields[field].label + " : " + error)
+            return redirect('customers:contact_us')
+            
+    context = {
+                'form': form,
+                }
+    return render(request,'contact/contact-us.html',context)

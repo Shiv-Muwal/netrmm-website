@@ -43,3 +43,12 @@ class Customer(models.Model):
         value = f'{self.unique_id}'
         self.slug = slugify(value, allow_unicode=True)
         super().save(*args, **kwargs)
+
+
+class ContactUs(models.Model):
+    unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    name = models.CharField(verbose_name='Name', max_length=255,null=False,blank=False)
+    email = models.EmailField(verbose_name='Email' ,null=False,blank=False)
+    phone_number = PhoneNumberField(verbose_name='Contact no.' ,null=False,blank=False)
+    company_name = models.CharField(verbose_name="Company Name", max_length=100 ,null=False,blank=False)
+    message = models.TextField(verbose_name='Message',null=False,blank=False)
