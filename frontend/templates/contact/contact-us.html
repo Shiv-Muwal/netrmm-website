@@ -37,9 +37,7 @@
         background-color: #5969f3;
         opacity: 1;
       }*/
-      .alert{
-        transition: opacity 1s;
-      }
+      
       
   </style>
   
@@ -193,17 +191,20 @@
   {% include 'common/footer.html' %}
 
   {% include 'common/vendor_js.html' %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    window.setTimeout(function() {
+      $(".prompts").fadeTo(500, 0).slideUp(500, function(){
+          $(this).remove(); 
+      });
+  }, 5000);
+  </script>
   <script>
     function submit_form(){
       document.getElementById("regForm").submit();
     }
 {   
-    window.setTimeout(function() {
-        const target = document.getElementById("prompts");
-        target.style.opacity = '0';
-        // If you want to remove it from the page after the fadeout
-        target.addEventListener('transitionend', () => target.remove());
-    }, 3000);
+   
     /*
     var currentTab = 0; // Current tab is set to be the first tab (0)
     showTab(currentTab); // Display the current tab

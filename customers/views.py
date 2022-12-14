@@ -39,7 +39,11 @@ def add_customer(request):
             email.content_subtype = "html" # this is the crucial part 
             email.send()
             return render(request,'email_verify/email_sent.html')
-            
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request,form.fields[field].label + " : " + error)
+            return redirect('customers:add_customer')    
     context = {
                 'form': form,
                 }

@@ -2,7 +2,6 @@
 <!-- ======= Header ======= -->
 <header id="header" class="header fixed-top">
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
-
       <a href="{% url 'homepage' %}" class="logo d-flex align-items-center">
         {% if global.show_logo == True %}
         <img src="{{global.logo.url}}" alt="">
@@ -12,12 +11,10 @@
         <span>NetRMM</span>
         {% endif %}
           
-      </a>
-      
+      </a>      
       <nav id="navbar" class="navbar">
         <ul>
           <li><a class="nav-link scrollto active" href="{% url 'homepage' %}">Home</a></li>
-          <li><a class="nav-link" href="{% url 'about' %}">About</a></li>
           <!-- <li><a class="nav-link scrollto" href="#services">Services</a></li> -->
           <!-- <li><a class="nav-link scrollto" href="#portfolio">Portfolio</a></li> -->
           <!-- <li><a href="blog.html">Blog</a></li> -->
@@ -36,13 +33,12 @@
               <li><a href="#">Remote Desktop</a></li>
             </ul>
           </li>
+          <li><a class="nav-link" href="{% url 'pricing' %}">Pricing</a></li>
           <li><a class="nav-link" href="{% url 'blogs:blog' %}">Blog</a></li>
           <li><a class="nav-link" href="{% url 'docs:all_docs' %}">Docs</a></li>
-          <li><a class="nav-link" href="{% url 'customers:add_customer' %}">Contact Us</a></li>
           <li><a class="getstarted" href="{% url 'customers:add_customer' %}">Get Started</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
-
     </div>
   </header><!-- End Header -->

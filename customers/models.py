@@ -25,7 +25,7 @@ class Customer(models.Model):
     email_verified = models.BooleanField(verbose_name="Email Verified",default=False)
     address = models.TextField(verbose_name='Address', blank=True)
     country = CountryField()
-    phone_number = PhoneNumberField(verbose_name='Contact no.')
+    phone_number = PhoneNumberField(verbose_name='Contact number')
     subdomain = models.CharField(verbose_name='Subdomain', max_length=25, blank=True)
     number_of_devices = models.IntegerField(verbose_name='Number of devices')
     CONTACT_CHOICES = [

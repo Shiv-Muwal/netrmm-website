@@ -124,22 +124,7 @@
   
                 </div>
               </form> -->
-              {% if form.errors %}
-                  {% for field in form %}
-                    {% for error in field.errors %}
-                      <div class="alert alert-danger" id="prompts">
-                      <strong>{{ error|escape }}</strong>
-                      </div>
-                    {% endfor %}
-                  {% endfor %}
-  
-                {% for error in form.non_field_errors %}
-                  <div class="alert alert-danger" id="prompts">
-                  <strong>{{ error|escape }}</strong>
-                  </div>
-                {% endfor %}
-  
-                {% endif %}
+              {% include 'common/messages.html' %}
               <div class="tab fw-bold">
                 
               <form id="regForm" action="{% url 'customers:add_customer' %}" method="post">
@@ -247,6 +232,14 @@
   {% include 'common/footer.html' %}
 
   {% include 'common/vendor_js.html' %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    window.setTimeout(function() {
+      $(".prompts").fadeTo(500, 0).slideUp(500, function(){
+          $(this).remove(); 
+      });
+  }, 5000);
+  </script>
   <script>
     function submit_form(){
       document.getElementById("regForm").submit();

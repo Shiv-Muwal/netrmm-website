@@ -1,6 +1,6 @@
 {% if messages %}
     {% for message in messages %}
-    <div class="alert {{message.tags}} alert-dismissible fade show" role="alert" id='prompts'>
+    <div class="alert {{message.tags}} alert-dismissible fade show prompts" role="alert">
         {{message}}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
