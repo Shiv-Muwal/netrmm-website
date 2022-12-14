@@ -29,6 +29,8 @@ urlpatterns = [
     path('',include('customers.urls')),
     
     
+    # Feature Request
+    path('featurerequest/', views.featurerequest, name='featurerequest'),
     # Pricing
     path('pricing/', views.pricing, name='pricing'),
     # Build With Us

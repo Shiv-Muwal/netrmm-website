@@ -46,6 +46,9 @@ def features(request):
 def about(request):
     return render(request,"about/about.html")
 
+def featurerequest(request):
+    return render(request,'featurerequest/featurerequest.html')
+
 def privacy_policy(request):
     return render(request,"legal_pages/privacy_policy.html")
 
