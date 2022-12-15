@@ -19,7 +19,7 @@
           <h2 data-aos="fade-up" data-aos-delay="400">Stop spending time on your RMM, let the RMM work for you!</h2>
           <div data-aos="fade-up" data-aos-delay="600">
             <div class="text-center text-lg-start">
-              <a href="#contact" class="btn-get-started scrollto d-inline-flex align-items-center justify-content-center align-self-center">
+              <a href="{% url 'customers:add_customer' %}" class="btn-get-started d-inline-flex align-items-center justify-content-center align-self-center">
                 <span>Get Started</span>
                 <i class="bi bi-arrow-right"></i>
               </a>
@@ -35,37 +35,11 @@
   </section><!-- End Hero -->
 
   <main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-
-      <div class="container" data-aos="fade-up">
-        <div class="row gx-0">
-
-          <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200">
-            <div class="content">
-              <h3>Who We Are</h3>
-              <!-- <h2>Expedita voluptas omnis cupiditate totam eveniet nobis sint iste. Dolores est repellat corrupti reprehenderit.</h2> -->
-              <p>
-                NetRMM is a technology startup building a first of its kind Artificial Intelligence powered remote IT monitoring and management platform. netRMM aims to offer an all-in-one remote monitoring and management platform that combines powerful, time-saving functionality with an intuitive, easy-to-use UI that MSPs (Managed Services Providers) and IT professionals love to use. netRMM would increase the business efficiency by combining monitoring, alerting, patching, integrated antivirus, backup, and IT automation all within a single pane of glass.
-                NetRMM is committed to build high-performance, scalable, secure, and easy-to-use IT management platforms that monitor, remediate, and enable MSPs and IT professionals to deliver business continuity and drive profitability. Our user experience was designed from the ground up to lower the costs of onboarding new users and leverage the power of AI with automation to deliver a modern IT management experience.
-              </p>
-              <div class="text-center text-lg-start">
-                <a href="#contact" class="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center">
-                  <span>Get Started</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="200">
-            <img src="{% static 'img/about.jpg' %}" class="img-fluid" alt="">
-          </div>
-
-        </div>
-      </div>
-
-    </section><!-- End About Section -->
+      <style>
+        .margin-bottom{
+          margin-bottom: 3rem;
+        }
+      </style>
 
     <!-- ======= Values Section ======= -->
     <section id="values" class="values">
@@ -77,16 +51,17 @@
           <p>Explore the NetRMM platform</p>
         </header>
 
-        <div class="row">
+        <div class="row mb-2">
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div class="box">
               <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
               <h3>Pro-active Monitoring & Management</h3>
-              <p>
+              <p class="margin-bottom">
                 Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
-Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+                Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
@@ -94,9 +69,10 @@ Create custom alerts, automatically generate notifications and log tickets. Trou
             <div class="box">
               <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
               <h3>Secure Remote Access</h3>
-              <p>
+              <p class="margin-bottom">
                 Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
@@ -104,14 +80,51 @@ Create custom alerts, automatically generate notifications and log tickets. Trou
             <div class="box">
               <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
               <h3>IT Automation & Scripts</h3>
-              <p>
+              <p class="margin-bottom">
                 Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
               </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
             </div>
           </div>
 
         </div>
+        <div class="row">
 
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="box">
+              <img src="{% static 'img/values-1.png' %}" class="img-fluid" alt="">
+              <h3>Pro-active Monitoring & Management</h3>
+              <p class="margin-bottom">
+                Identify and resolve any IT issues before it becomes serious such as slow/bad system performance or failure.
+                Create custom alerts, automatically generate notifications and log tickets. Troubleshoot or let netRMM auto remediate the issue. See all the IT devices' health, performance, and systems data for IT asset management, reporting, and endpoint management.
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="400">
+            <div class="box">
+              <img src="{% static 'img/values-2.png' %}" class="img-fluid" alt="">
+              <h3>Secure Remote Access</h3>
+              <p class="margin-bottom">
+                Quickly, easily, and securely take control of all devices using netRMM's one click remote access tool. Perform maintenance, verify issues, and provide quick support using netRMM with lightning-fast connection speeds.
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="600">
+            <div class="box">
+              <img src="{% static 'img/values-3.png' %}" class="img-fluid" alt="">
+              <h3>IT Automation & Scripts</h3>
+              <p class="margin-bottom">
+                Save time and boost productivity by automating repeatable tasks and basic remediations with powerful scripting and automation capabilities. Deploy automations on demand, on schedule, or in response to alerts using common scripting language netRMM supports (Powershell, Batch, & ShellScript).
+              </p>
+              <a href="{% url 'features' %}" class="btn fixed-bottom mb-4 text-white mx-auto" style="background-color: #5969f3;width:200px">Learn More</a>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </section><!-- End Values Section -->
@@ -356,187 +369,7 @@ Create custom alerts, automatically generate notifications and log tickets. Trou
     <!-- End Recent Blog Posts Section -->
 
     <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-
-      <div class="container" data-aos="fade-up">
-
-        <header class="section-header">
-          <h2>Contact</h2>
-          <p>Contact Us</p>
-        </header>
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-
-            <div class="row gy-4">
-              <div class="col-md-6">
-                <div class="info-box">
-                  <i class="bi bi-geo-alt"></i>
-                  <h3>Address</h3>
-                  <p>
-                    651 N Broad St, Middletown, <br>DE 19709, United States
-                  </p>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="info-box">
-                  <i class="bi bi-telephone"></i>
-                  <h3>Call Us</h3>
-                  <p>
-                    +1 302-261-2616
-                  </p>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="info-box">
-                  <i class="bi bi-envelope"></i>
-                  <h3>Email Us</h3>
-                  <p>saras@netrmm.com</p>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="info-box">
-                  <i class="bi bi-clock"></i>
-                  <h3>Open Hours</h3>
-                  <p>Monday - Friday<br>9:00AM - 05:00PM</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6">
-            <!-- <form action="forms/contact.php" method="post" class="php-email-form">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required>
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required>
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required>
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form> -->
-
-            <form action="{% url 'customers:add_customer' %}" method="post">
-              {% csrf_token %}
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.firstname.id_for_label  }}">First Name *</label>
-                {% render_field form.firstname class+="form-control" %}
-                </div>
-                <div class="col-md">
-                <label for="{{ form.lastname.id_for_label  }}">Last Name *</label>
-                {% render_field form.lastname class+="form-control" %}
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.company_name.id_for_label  }}">Company Name *</label>
-                {% render_field form.company_name class+="form-control" %}
-                </div>
-
-                <div class="col-md">
-                  <label for="{{ form.bracket.id_for_label  }}">Type</label>
-                  {% render_field form.bracket class+="form-select" %}
-               </div>
-
-              </div>
-
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.email.id_for_label  }}">Email *</label>
-                  {% render_field form.email class+="form-control" %}
-                  </div>
-                
-                  <div class="col-md">
-                    <label for="{{ form.phone_number.id_for_label  }}">Contact Number *</label>
-                    {% render_field form.phone_number class+="form-control" %}
-                  </div>
-              </div>
-
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.address.id_for_label  }}">Address</label>
-                  {% render_field form.address rows="3" class+="form-control" %}
-              </div>
-          
-              </div>
-
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.country.id_for_label  }}">Country</label>
-                  {% render_field form.country class+="form-select" %}
-                </div>
-
-                <div class="col-md">
-                  <label for="{{ form.contact_mode.id_for_label  }}">Contact Mode</label>
-                  {% render_field form.contact_mode class+="form-select" %}
-                </div>
-          
-              </div>
-
-              <div class="row">
-                <div class="col-md">
-                  <label for="{{ form.number_of_devices.id_for_label  }}">No. of Devices *</label>
-                  {% render_field form.number_of_devices class+="form-control" %}
-                </div>
-
-                <div class="col-md">
-                  <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name:</label>
-                  {% render_field form.subdomain class+="form-control" %}
-                </div>
-              </div>
-              <br>
-              <button class="btn btn-primary" type="submit">Submit</button>
-              <br>
-              <br>
-              {% if form.errors %}
-                {% for field in form %}
-                  {% for error in field.errors %}
-                    <div class="alert alert-danger">
-                    <strong>{{ error|escape }}</strong>
-                    </div>
-                  {% endfor %}
-                {% endfor %}
-
-              {% for error in form.non_field_errors %}
-                <div class="alert alert-danger">
-                <strong>{{ error|escape }}</strong>
-                </div>
-              {% endfor %}
-
-              {% endif %}
-            </form>
-
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- End Contact Section -->
+    
 
   </main><!-- End #main -->
 

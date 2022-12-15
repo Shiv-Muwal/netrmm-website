@@ -1,7 +1,7 @@
 from django.db import models
 import uuid
 from django.core.exceptions import ValidationError
-
+from ckeditor.fields import RichTextField
 def validate_image(image):
     file_size = image.file.size
     limit_kb = 512
@@ -24,6 +24,8 @@ class Global(models.Model):
     logo = models.ImageField(verbose_name='logo',upload_to='logos', blank=True, validators=[validate_image], null=True)
     google_analytics_tag = models.TextField(verbose_name='google_analytics_tag', blank=True)
     additional_tags = models.TextField(verbose_name='additional_tags', blank=True)
-    privacy_policy = models.TextField(verbose_name='privacy policy', blank=True)
-    terms_of_service = models.TextField(verbose_name='terms of service', blank=True)
+    privacy_policy = RichTextField(verbose_name='privacy policy', blank=True)
+    terms_of_service = RichTextField(verbose_name='terms of service', blank=True)
+    security = RichTextField(verbose_name='security', blank=True)
+
 

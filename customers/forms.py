@@ -1,5 +1,5 @@
 from django.forms import ModelForm
-from .models import Customer
+from .models import Customer,ContactUs
 
 class CustomerForm(ModelForm):
     class Meta:
@@ -16,4 +16,15 @@ class CustomerForm(ModelForm):
             'subdomain',
             'number_of_devices',
             'contact_mode',
+        ]
+
+class contactForm(ModelForm):
+    class Meta:
+        model = ContactUs
+        fields = [
+            'name',
+            'email',
+            'phone_number',
+            'company_name',
+            'message'
         ]

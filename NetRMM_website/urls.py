@@ -26,8 +26,32 @@ admin.site.index_title = "Welcome to NetRMM Website Admin"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage, name='homepage'),
-    path('customers/', include('customers.urls')),
+    path('',include('customers.urls')),
+    
+    
+    # Feature Request
+    path('featurerequest/', views.featurerequest, name='featurerequest'),
+    # Pricing
+    path('pricing/', views.pricing, name='pricing'),
+    # Build With Us
+    path('buildwithnetrmm/', views.buildwithnetrmm, name='buildwithnetrmm'),
+    # Release Notes
+    path('releasenotes/', views.releasenotes, name='releasenotes'),
+    # Features
+    path('features/', views.features, name='features'),
+    # Security
+    path('security/', views.security, name='security'),
+    # Terms of Service
+    path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
+    # Privacy Policy
+    path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
+    # About
+    path('about/', views.about, name='about'),
     # Blog
     path('blog/', include('blogs.urls')),
+    # Docs
+    path('docs/', include('documentation.urls')),
+    # Ckeditor
+    path('ckeditor/', include('ckeditor_uploader.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -13,6 +13,10 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 from pathlib import Path
 import os
 
+import django
+from django.utils.encoding import force_str
+django.utils.encoding.force_text = force_str
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -43,11 +47,14 @@ INSTALLED_APPS = [
     'django_countries',
     'phonenumber_field',
     'ckeditor',
+    'ckeditor_uploader',
     'globals',
     'profiles',
     'frontend',
-    'customers',
     'blogs',
+    'documentation',
+    'customers'
+    
 ]
 
 MIDDLEWARE = [
@@ -87,6 +94,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'NetRMM_website.wsgi.application'
 
+
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'madbrand.dev@gmail.com'
+EMAIL_HOST_PASSWORD = 'qudunlioodwlszco'
+EMAIL_PORT = 587
 
 # Database
 # https://docs.djangoproject.com/en/4.0/ref/settings/#databases
@@ -140,7 +153,7 @@ STATICFILES_DIRS = (
     )
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-
+CKEDITOR_UPLOAD_PATH = 'docs/'
 MEDIA_URL = '/media/'
 
 if DEBUG:
@@ -151,9 +164,19 @@ else:
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
+
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 with open(os.path.join(BASE_DIR, 'VERSION')) as v_file:
     APP_VERSION_NUMBER = v_file.read()
     print(f'App version : {APP_VERSION_NUMBER}')
 
+from django.contrib.messages import constants as messages
+MESSAGE_TAGS = {
+    messages.DEBUG: 'alert-info',
+    messages.INFO: 'alert-info',
+    messages.SUCCESS: 'alert-success',
+    messages.WARNING: 'alert-warning',
+    messages.ERROR: 'alert-danger',
+}

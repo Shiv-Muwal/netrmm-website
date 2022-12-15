@@ -22,9 +22,10 @@ class Customer(models.Model):
     bracket = models.CharField(verbose_name='bracket', choices=BRACKET_CHOICES, max_length=25, default='msp')
     
     email = models.EmailField(verbose_name='Email')
+    email_verified = models.BooleanField(verbose_name="Email Verified",default=False)
     address = models.TextField(verbose_name='Address', blank=True)
     country = CountryField()
-    phone_number = PhoneNumberField(verbose_name='Contact no.')
+    phone_number = PhoneNumberField(verbose_name='Contact number')
     subdomain = models.CharField(verbose_name='Subdomain', max_length=25, blank=True)
     number_of_devices = models.IntegerField(verbose_name='Number of devices')
     CONTACT_CHOICES = [
@@ -42,3 +43,12 @@ class Customer(models.Model):
         value = f'{self.unique_id}'
         self.slug = slugify(value, allow_unicode=True)
         super().save(*args, **kwargs)
+
+
+class ContactUs(models.Model):
+    unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    name = models.CharField(verbose_name='Name', max_length=255,null=False,blank=False)
+    email = models.EmailField(verbose_name='Email' ,null=False,blank=False)
+    phone_number = PhoneNumberField(verbose_name='Contact no.' ,null=False,blank=False)
+    company_name = models.CharField(verbose_name="Company Name", max_length=100 ,null=False,blank=False)
+    message = models.TextField(verbose_name='Message',null=False,blank=False)

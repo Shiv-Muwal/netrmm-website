@@ -1,0 +1,41 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% include 'common/head.html' %}
+
+<body>
+
+  {% include 'common/header.html' %}
+
+  
+  <main id="main">
+    
+    <section id="hero" class="hero d-flex align-items-center">
+      <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="card rounded-3" style="border-top: 5px solid #012970;">
+                <div class="card-header">
+                  <div class="card-title fw-bold display-6">
+                    Email Sent To You <i class="bi bi-check2"></i>
+                  </div>
+                  <hr class="dropdown-divider">
+                  <p class="fs-6 fw-bold">Please Check Your Inbox and Click On Activate To Confirm Your Registration For NetRMM Trial Account.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  {% include 'common/footer.html' %}
+
+  {% include 'common/vendor_js.html' %}
+
+</body>
+
+</html>
