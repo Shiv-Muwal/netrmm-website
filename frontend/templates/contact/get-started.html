@@ -194,7 +194,10 @@
   
                   <div class="col-md">
                     <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name</label>
-                    {% render_field form.subdomain class+="form-control" %}
+                    <div class="input-group">
+                      {% render_field form.subdomain class+="form-control" aria-label="subdomain" aria-describedby="netrmm-label" %}
+                      <span class="input-group-text" id="netrmm-label">.netrmm.com</span>
+                    </div>
                   </div>
                 </div>
                 
