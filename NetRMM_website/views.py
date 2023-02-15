@@ -43,6 +43,9 @@ def releasenotes(request):
 def features(request):
     return render(request, 'features/features.html')
 
+def faqs(request):
+    return render(request, 'faq/faq.html')
+
 def about(request):
     return render(request,"about/about.html")
 
