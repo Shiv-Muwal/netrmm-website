@@ -39,6 +39,8 @@ urlpatterns = [
     path('releasenotes/', views.releasenotes, name='releasenotes'),
     # Features
     path('features/', views.features, name='features'),
+    # FAQ
+    path('netrmm-faqs/', views.faqs, name='faq'),
     # Security
     path('security/', views.security, name='security'),
     # Terms of Service

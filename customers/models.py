@@ -26,7 +26,7 @@ class Customer(models.Model):
     address = models.TextField(verbose_name='Address', blank=True)
     country = CountryField()
     phone_number = PhoneNumberField(verbose_name='Contact number')
-    subdomain = models.CharField(verbose_name='Subdomain', max_length=25, blank=True)
+    subdomain = models.CharField(verbose_name='Subdomain', max_length=25)
     number_of_devices = models.IntegerField(verbose_name='Number of devices')
     CONTACT_CHOICES = [
         ('phone', 'Phone'),

@@ -142,7 +142,7 @@
   
                 <div class="row mt-1">
                   <div class="col-md">
-                    <label for="{{ form.company_name.id_for_label  }}">Company Name <span class='imp'>*</span></label>
+                    <label for="{{ form.company_name.id_for_label  }}">Company Name</label>
                   {% render_field form.company_name class+="form-control validate" %}
                   </div>
   
@@ -175,12 +175,12 @@
   
                 <div class="row mt-1">
                   <div class="col-md">
-                    <label for="{{ form.country.id_for_label  }}">Country</label>
+                    <label for="{{ form.country.id_for_label  }}">Country <span class='imp'>*</span></label>
                     {% render_field form.country class+="form-select validate" %}
                   </div>
   
                   <div class="col-md">
-                    <label for="{{ form.contact_mode.id_for_label  }}">Contact Mode</label>
+                    <label for="{{ form.contact_mode.id_for_label  }}">Contact Mode <span class='imp'>*</span></label>
                     {% render_field form.contact_mode class+="form-select validate" %}
                   </div>
             
@@ -193,8 +193,11 @@
                   </div>
   
                   <div class="col-md">
-                    <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name</label>
-                    {% render_field form.subdomain class+="form-control" %}
+                    <label for="{{ form.subdomain.id_for_label  }}">Subdomain Name <span class='imp'>*</span></label>
+                    <div class="input-group">
+                      {% render_field form.subdomain class+="form-control" aria-label="subdomain" aria-describedby="netrmm-label" %}
+                      <span class="input-group-text" id="netrmm-label">.netrmm.com</span>
+                    </div>
                   </div>
                 </div>
                 
