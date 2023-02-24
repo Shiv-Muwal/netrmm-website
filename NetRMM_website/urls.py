@@ -35,8 +35,6 @@ urlpatterns = [
     path('pricing/', views.pricing, name='pricing'),
     # Build With Us
     path('buildwithnetrmm/', views.buildwithnetrmm, name='buildwithnetrmm'),
-    # Release Notes
-    path('releasenotes/', views.releasenotes, name='releasenotes'),
     # Features
     path('features/', views.features, name='features'),
     # FAQ
@@ -55,5 +53,7 @@ urlpatterns = [
     path('docs/', include('documentation.urls')),
     # Ckeditor
     path('ckeditor/', include('ckeditor_uploader.urls')),
+    # Release Notes
+    path('',include('releasenote.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

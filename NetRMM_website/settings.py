@@ -53,7 +53,8 @@ INSTALLED_APPS = [
     'frontend',
     'blogs',
     'documentation',
-    'customers'
+    'customers',
+    'releasenote',
     
 ]
 

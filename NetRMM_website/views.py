@@ -7,38 +7,17 @@ from django.core.paginator import Paginator
 
 
 def homepage(request):
-    return render(request, 'homepage/index.html')
+    articles = Article.objects.all().order_by('-created_at')[:3]
+    context = {
+        'articles':articles
+    }
+    return render(request, 'homepage/index.html',context)
 
 def buildwithnetrmm(request):
     return render(request, 'buildwithnetrmm/buildwithus.html')
 
 def pricing(request):
     return render(request, 'pricing/pricing.html')
-
-
-
-def releasenotes(request):
-    if 'tag' in request.GET:
-        try:
-            tag = Tag.objects.get(slug=request.GET.get('tag'))
-            articles = Article.objects.filter(published=True, tags__slug__in=[tag.slug]).order_by('-created_at')
-        except:
-            tag = None
-            articles = Article.objects.filter(published=True).order_by('-created_at')
-    else:
-        tag = None
-        articles = Article.objects.filter(published=True).order_by('-created_at')
-    tags = Tag.objects.all()
-    paginator = Paginator(articles, 3)
-    page = request.GET.get('page')
-    articles = paginator.get_page(page)
-
-    context = {
-        'articles': articles,
-        'tag': tag,
-        'tags': tags
-    }
-    return render(request, 'release_notes/release_notes.html', context)
 
 def features(request):
     return render(request, 'features/features.html')

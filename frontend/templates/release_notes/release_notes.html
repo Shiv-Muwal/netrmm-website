@@ -33,85 +33,59 @@
         <div class="row justify-content-center">
 
           <div class="col-lg-8 entries">
-            {% for article in articles %}
 
             <article class="entry">
-
-              <div class="entry-img">
-                <img src="{{article.banner.url}}" alt="" class="img-fluid">
-              </div>
-
-              <h2 class="entry-title">
-                <a href="{% url 'blogs:article' slug=article.slug %}">{{article.title}}</a>
-              </h2>
-
-              <div class="entry-meta">
-                <ul>
-                  <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-single.html">{{article.author}}</a></li>
-                  <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-single.html"><time datetime="2020-01-01">{{ article.created_at }}</time></a></li>
-                </ul>
-              </div>
-
-              <div class="entry-content">
-                <p>
-                {{article.content|striptags|safe|truncatechars:200}}
-                </p>
-                <div class="read-more">
-                  <a href="{% url 'blogs:article' slug=article.slug %}">Read More</a>
+              {% for release in releases %}
+              <a class="fs-5" href="{% url 'releasenote:releasenote_detailed' release_id=release.unique_id %}">
+                <div class="card mb-2 fw-bold">
+                  <div class="card-header">
+                    {{release.title}} {{release.month|capfirst}}-{{release.year}} v{{release.version}}
+                  </div>
                 </div>
-              </div>
-              <br>
-              <div class="entry-footer">
-                <i class="bi bi-tags"></i>
-                <ul class="tags">
-                  {% for tag in article.tags.all %}
-                  <li><a href="?tag={{tag.slug}}">{{tag.name}}</a></li>
-                  {% endfor %}
-                </ul>
-              </div>
-
-            </article><!-- End blog entry -->
-            {% endfor %}
-
-
+              </a>
+              {% endfor %}
+            </article>
             <div class="blog-pagination">
               <ul class="justify-content-center">
-                {% if articles.has_previous %}
-        <li><a href="{% url 'blogs:blog' %}{% if tag %}?tag={{tag.slug}}{% endif %}">
-            <i class="bi bi-skip-start-fill"></i>
-        </a>
-      </li>
+                {% if releases.has_previous %}
+                <li>
+                  <a href="{% url 'releasenote:releasenotes' %}">
+                    <i class="bi bi-skip-start-fill"></i>
+                  </a>
+                </li>
 
-        <li><a href="?page={{articles.previous_page_number}}{% if tag %}&tag={{tag.slug}}{% endif %}">
-          <i class="bi bi-caret-left-fill"></i>
-          </a>
-        </li>
-        {% endif %}
+                <li>
+                  <a href="?page={{releases.previous_page_number}}">
+                    <i class="bi bi-caret-left-fill"></i>
+                  </a>
+                </li>
+                {% endif %}
 
-        {% for num in articles.paginator.page_range %}
+                {% for num in releases.paginator.page_range %}
 
-        {% if articles.number == num %}
-        <li class="active"><a href="?page={{num}}{% if tag %}&tag={{tag.slug}}{% endif %}">{{num}}</a></li>
-        {% elif num > articles.number|add:'-3' and num < articles.number|add:'3' %} 
-                
-        <li><a href="?page={{num}}{% if tag %}&tag={{tag.slug}}{% endif %}">{{num}}</a></li>
-        {% endif %}
+                {% if releases.number == num %}
+                <li class="active"><a href="?page={{num}}">{{num}}</a></li>
+                {% elif num > releases.number|add:'-3' and num < releases.number|add:'3' %} 
+                        
+                <li><a href="?page={{num}}">{{num}}</a></li>
+                {% endif %}
 
-        {% endfor %}
+                {% endfor %}
 
-        {% if articles.has_next %}
-        <li><a href="?page={{articles.next_page_number}}{% if tag %}&tag={{tag.slug}}{% endif %}">
-            <i class="bi bi-caret-right-fill"></i>
-        </a></li>
+                {% if articles.has_next %}
+                <li><a href="?page={{releases.next_page_number}}">
+                    <i class="bi bi-caret-right-fill"></i>
+                </a></li>
 
-        <li><a href="?page={{articles.paginator.num_pages}}{% if tag %}&tag={{tag.slug}}{% endif %}">
-            <i class="bi bi-skip-end-fill"></i>
-        </a></li>
-        {% endif %}
+                <li><a href="?page={{releases.paginator.num_pages}}">
+                    <i class="bi bi-skip-end-fill"></i>
+                </a></li>
+                {% endif %}
               </ul>
             </div>
 
           </div><!-- End blog entries list -->
+          {% include 'release_notes/sidebar.html' %}
 
           <div class="row row-cols-1 mx-auto">
             <div class="col-lg-10 mx-auto">

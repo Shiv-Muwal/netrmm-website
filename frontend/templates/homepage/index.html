@@ -397,7 +397,7 @@
   <!-- End Clients Section -->
 
   <!-- ======= Recent Blog Posts Section ======= -->
-  <!-- <section id="recent-blog-posts" class="recent-blog-posts">
+  <section id="recent-blog-posts" class="recent-blog-posts">
 
     <div class="container" data-aos="fade-up">
 
@@ -408,16 +408,18 @@
 
       <div class="row">
 
-        <div class="col-lg-4">
-          <div class="post-box">
-            <div class="post-img"><img src="{% static 'img/blog/blog-1.jpg' %}" class="img-fluid" alt=""></div>
-            <span class="post-date">Tue, September 15</span>
-            <h3 class="post-title">Eum ad dolor et. Autem aut fugiat debitis voluptatem consequuntur sit</h3>
-            <a href="blog-single.html" class="readmore stretched-link mt-auto"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+        {% for article in articles %}
+          <div class="col-lg-4">
+            <div class="post-box">
+              <div class="post-img"><img src="{{article.banner.url}}" class="img-fluid" alt=""></div>
+              <span class="post-date">{{ article.created_at }}</span>
+              <h3 class="post-title">{{article.title}}</h3>
+              <a href="{% url 'blogs:article' slug=article.slug %}" class="readmore stretched-link mt-auto"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+            </div>
           </div>
-        </div>
+        {% endfor %}
 
-        <div class="col-lg-4">
+        <!-- <div class="col-lg-4">
           <div class="post-box">
             <div class="post-img"><img src="{% static 'img/blog/blog-2.jpg' %}" class="img-fluid" alt=""></div>
             <span class="post-date">Fri, August 28</span>
@@ -433,13 +435,13 @@
             <h3 class="post-title">Quia assumenda est et veritatis aut quae</h3>
             <a href="blog-single.html" class="readmore stretched-link mt-auto"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
           </div>
-        </div>
+        </div> -->
 
       </div>
 
     </div>
 
-  </section> -->
+  </section>
   <!-- End Recent Blog Posts Section -->
 
   <!-- ======= Contact Section ======= -->
