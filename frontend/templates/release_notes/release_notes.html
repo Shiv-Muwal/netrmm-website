@@ -37,7 +37,7 @@
             <article class="entry">
               <div class="list-group">
                 {% for release in releases %}
-                <a href="#" class="list-group-item list-group-item-action" aria-current="true">
+                <a href="{% url 'releasenote:releasenote_detailed' release_id=release.unique_id %}" class="list-group-item list-group-item-action" aria-current="true">
                   <div class="d-flex w-100 justify-content-between">
                     <h5 class="mb-1 fw-bold">{{release.title}}</h5>
                     <small>{{release.month|capfirst}} {{release.year}}</small>
