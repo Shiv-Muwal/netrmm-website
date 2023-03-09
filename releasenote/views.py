@@ -6,9 +6,12 @@ from django.core.paginator import Paginator
 
 def releasenotes(request):
     if 'version' in request.GET:
-        try:
-            releases = ReleaseNote.objects.filter(version=request.GET.get('version')).order_by('-version')
-        except:
+        if request.GET.get('version') != '':
+            try:
+                releases = ReleaseNote.objects.filter(version=request.GET.get('version')).order_by('-version')
+            except:
+                releases = ReleaseNote.objects.all().order_by('-version')
+        else:
             releases = ReleaseNote.objects.all().order_by('-version')
     else:
         releases = ReleaseNote.objects.all().order_by('-version')

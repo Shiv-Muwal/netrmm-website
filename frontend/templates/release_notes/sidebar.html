@@ -3,11 +3,13 @@
     <div class="sidebar">
 
       <h3 class="sidebar-title">Search For Version</h3>
-      <div class="sidebar-item search-form">
-        <form action="">
+      <!-- <div class="sidebar-item search-form">
           <input type="text" id="search-input">
           <button type="button" onclick="filter_by_version()"><i class="bi bi-search"></i></button>
-        </form>
+      </div> -->
+      <div class="input-group">
+        <input type="text" class="form-control" id="search-input" placeholder="Search Version" aria-label="Search Version" aria-describedby="searchbtn">
+        <button class="btn btn-outline-primary" type="button" id="searchbtn" onclick="filter_by_version()"><i class="bi bi-search"></i></button>
       </div>
       <!-- End sidebar search formn-->
 

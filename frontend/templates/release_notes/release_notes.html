@@ -35,7 +35,18 @@
           <div class="col-lg-8 entries">
 
             <article class="entry">
-              {% for release in releases %}
+              <div class="list-group">
+                {% for release in releases %}
+                <a href="#" class="list-group-item list-group-item-action" aria-current="true">
+                  <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1 fw-bold">{{release.title}}</h5>
+                    <small>{{release.month|capfirst}} {{release.year}}</small>
+                  </div>
+                  <small class="badge bg-primary">v{{release.version}}</small>
+                </a>
+                {% endfor %}
+              </div>
+              {% comment %} {% for release in releases %}
               <a class="fs-5" href="{% url 'releasenote:releasenote_detailed' release_id=release.unique_id %}">
                 <div class="card mb-2 fw-bold">
                   <div class="card-header">
@@ -43,7 +54,7 @@
                   </div>
                 </div>
               </a>
-              {% endfor %}
+              {% endfor %} {% endcomment %}
             </article>
             <div class="blog-pagination">
               <ul class="justify-content-center">
