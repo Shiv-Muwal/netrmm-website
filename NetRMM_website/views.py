@@ -39,3 +39,6 @@ def terms_of_service(request):
 
 def security(request):
     return render(request,"legal_pages/security.html")
+
+def careers(request):
+    return render(request,"careers/careers.html")
