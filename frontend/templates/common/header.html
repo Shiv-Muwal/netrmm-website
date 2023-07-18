@@ -1,8 +1,9 @@
 {% load static %}
 <!-- ======= Header ======= -->
-<header id="header" class="header fixed-top">
+{% url 'homepage' as home_url %}
+<header id="header" {% if request.path == home_url %}class="header fixed-top "{% else %}class="header fixed-top bg-white"{% endif %}>
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
-      <a href="{% url 'homepage' %}" class="logo d-flex align-items-center">
+      <a href="{{home_url}}" class="logo d-flex align-items-center">
         {% if global.show_logo == True %}
         <img src="{{global.logo.url}}" alt="">
         {% endif %}
@@ -14,7 +15,7 @@
       </a>      
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto active" href="{% url 'homepage' %}">Home</a></li>
+          <li><a class="nav-link scrollto active" href="{{home_url}}">Home</a></li>
           <li><a class="nav-link" href="{% url 'buildwithnetrmm' %}">Build With NetRMM</a></li>
           <li><a class="nav-link" href="{% url 'releasenote:releasenotes' %}">Release Notes</a></li>
           <!-- <li><a class="nav-link scrollto" href="#services">Services</a></li> -->
@@ -37,6 +38,7 @@
           </li>
           <li><a class="nav-link" href="{% url 'pricing' %}">Pricing</a></li>
           <li><a class="nav-link" href="{% url 'blogs:blog' %}">Blog</a></li>
+          <li><a class="nav-link" href="https://www.linkedin.com/company/netrmm/" target="_blank" rel="noopener noreferrer">Careers</a></li>
           <li><a class="nav-link" href="{% url 'customers:contact_us' %}">Contact Us</a></li>
           <a class="getstarted" href="{% url 'customers:add_customer' %}">Get Started</a>
         </ul>
