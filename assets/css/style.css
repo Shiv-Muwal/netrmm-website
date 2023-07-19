@@ -10,6 +10,44 @@
 --------------------------------------------------------------*/
 :root {
   scroll-behavior: smooth;
+  --bs-primary: #4154f1; /* new primary color */
+  --bs-primary-hover: #717ff5; /* new primary color on hover */
+  --bs-primary-focus: #717ff5; /* new primary color on focus */
+  --bs-primary-active: #4154f1; /* new primary color on active */
+  --bs-primary-disabled: #5d628f; /* new primary color on disabled */
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--bs-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bs-primary-hover);
+}
+
+/* override bg-primary */
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+/* override btn-outline-primary */
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  color: #fff;
+  border-color: var(--bs-primary);
 }
 
 body {

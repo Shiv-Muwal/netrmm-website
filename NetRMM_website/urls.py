@@ -35,8 +35,6 @@ urlpatterns = [
     path('pricing/', views.pricing, name='pricing'),
     # Build With Us
     path('buildwithnetrmm/', views.buildwithnetrmm, name='buildwithnetrmm'),
-    # Release Notes
-    path('releasenotes/', views.releasenotes, name='releasenotes'),
     # Features
     path('features/', views.features, name='features'),
     # FAQ
@@ -47,6 +45,8 @@ urlpatterns = [
     path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
     # Privacy Policy
     path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
+    #Careers
+    path('careers/', views.careers, name='careers'),
     # About
     path('about/', views.about, name='about'),
     # Blog
@@ -55,5 +55,7 @@ urlpatterns = [
     path('docs/', include('documentation.urls')),
     # Ckeditor
     path('ckeditor/', include('ckeditor_uploader.urls')),
+    # Release Notes
+    path('',include('releasenote.urls')),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
