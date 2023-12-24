@@ -48,7 +48,6 @@ class Tag(models.Model):
     Holds blog tags
     '''
     unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
-    unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     name = models.CharField(verbose_name='Name', max_length=100, unique=True)
     created_at = models.DateTimeField(verbose_name='created_at', auto_now_add=True)
     slug = models.SlugField(verbose_name='slug', null=True, blank=True)
