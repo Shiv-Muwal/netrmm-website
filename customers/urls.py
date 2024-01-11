@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import add_customer,activate,contact_us
+from .views import *
 
 app_name = "customers"
 

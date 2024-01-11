@@ -1,0 +1,43 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% include 'common/head.html' %}
+
+<body>
+
+  {% include 'common/header.html' %}
+
+  
+  <main id="main">
+    
+    <section id="hero" class="hero d-flex align-items-center">
+      <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6">
+              <div class="card text-center rounded-3" style="border-top: 5px solid #012970;">
+                <div class="card-header">
+                  <div class="card-title fw-bold fs-2">
+                    <i class="bi bi-check-circle-fill text-success me-1"></i>
+                    Email Confirmation Successful
+                  </div>
+                </div>
+                <div class="card-body text-center">
+                  <p class="fs-6 fw-bold">Thank you for confirming your email. We are now initiating your onboarding process. You'll receive an email shortly with further guidance. Stay tuned !</p>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  {% include 'common/footer.html' %}
+
+  {% include 'common/vendor_js.html' %}
+
+</body>
+
+</html>

@@ -10,15 +10,16 @@
   {% include 'common/header.html' %}
 
   <style>
-    .imp{
-        color: red;
+    .imp {
+      color: red;
     }
+
     /*.tab {
         display: none;
       }*/
-      /* Make circles that indicate the steps of the form: */
-    
-      /*.step {
+    /* Make circles that indicate the steps of the form: */
+
+    /*.step {
           height: 30px;
           width: 30px;
           margin: 0 2px;
@@ -40,140 +41,70 @@
       .alert{
         transition: opacity 1s;
       }*/
-      
   </style>
-  
+
   <main id="main">
-    
+
     <section id="contact" class="contact mt-3">
 
-        <div class="container" data-aos="fade-up">
+      <div class="container" data-aos="fade-up">
+
+        <header class="section-header">
+          <p>Get Started</p>
+        </header>
+
+        <div class="row">
+          <div class="col-lg-6 mx-auto">
+            {% include 'common/messages.html' %}
+            <div class="tab fw-bold">
   
-           <header class="section-header">
-            <p>Get Started</p>
-          </header>
-  {% comment %}
-          <div class="row gy-2">
-  
-            <div class="col-lg-6">
-  
-              <div class="row gy-4">
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-geo-alt"></i>
-                    <h3>Address</h3>
-                    <p>
-                      651 N Broad St, Middletown, <br>DE 19709, United States
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-telephone"></i>
-                    <h3>Call Us</h3>
-                    <p>
-                      +1 302-261-2616
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-envelope"></i>
-                    <h3>Email Us</h3>
-                    <p>saras@netrmm.com</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-clock"></i>
-                    <h3>Open Hours</h3>
-                    <p>Monday - Friday<br>9:00AM - 05:00PM</p>
-                  </div>
-                </div>
-              </div>
-  
-            </div>  {% endcomment %}
-            <div class="col-lg-5 mx-auto">
-            <!-- <div class="col-lg-6"> -->
-              <!-- <form action="forms/contact.php" method="post" class="php-email-form">
-                <div class="row gy-4">
-  
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
-                  </div>
-  
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required>
-                  </div>
-  
-                  <div class="col-md-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required>
-                  </div>
-  
-                  <div class="col-md-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
-                  </div>
-  
-                  <div class="col-md-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-  
-                    <button type="submit">Send Message</button>
-                  </div>
-  
-                </div>
-              </form> -->
-              {% include 'common/messages.html' %}
-              <div class="tab fw-bold">
-                
               <form id="regForm" action="{% url 'customers:add_customer' %}" method="post">
                 {% csrf_token %}
-                <div class="row mt-1">
+                <div class="row mb-2 g-3">
                   <div class="col-md">
                     <label for="{{ form.firstname.id_for_label }}">First Name <span class='imp'>*</span></label>
-                  {% render_field form.firstname class+="form-control validate" %}
+                    {% render_field form.firstname class+="form-control validate" %}
                   </div>
                   <div class="col-md">
-                  <label for="{{ form.lastname.id_for_label }}">Last Name <span class='imp'>*</span></label>
-                  {% render_field form.lastname class+="form-control validate" %}
+                    <label for="{{ form.lastname.id_for_label }}">Last Name <span class='imp'>*</span></label>
+                    {% render_field form.lastname class+="form-control validate" %}
                   </div>
                 </div>
   
-                <div class="row mt-1">
+                <div class="row mb-2 g-3">
                   <div class="col-md">
                     <label for="{{ form.company_name.id_for_label }}">Company Name</label>
-                  {% render_field form.company_name class+="form-control validate" %}
+                    {% render_field form.company_name class+="form-control validate" %}
                   </div>
   
                   <div class="col-md">
                     <label for="{{ form.bracket.id_for_label }}">Type</label>
                     {% render_field form.bracket class+="form-select validate" %}
-                 </div>
+                  </div>
   
                 </div>
   
-                <div class="row mt-1">
+                <div class="row mb-2 g-3">
                   <div class="col-md">
                     <label for="{{ form.email.id_for_label }}">Email <span class='imp'>*</span></label>
                     {% render_field form.email class+="form-control validate" %}
-                    </div>
-                  
-                    <div class="col-md">
-                      <label for="{{ form.phone_number.id_for_label }}">Contact Number <span class='imp'>*</span></label>
-                      {% render_field form.phone_number class+="form-control validate" %}
-                    </div>
+                  </div>
+  
+                  <div class="col-md">
+                    <label for="{{ form.phone_number.id_for_label }}">Contact Number <span class='imp'>*</span></label>
+                    {% render_field form.phone_number class+="form-control validate" %}
+                  </div>
                 </div>
   
-                <div class="row mt-1">
+                <div class="row mb-2 g-3">
                   <div class="col-md">
                     <label for="{{ form.address.id_for_label }}">Address</label>
                     {% render_field form.address rows="3" class+="form-control validate" %}
-                </div>
-            
+                  </div>
+  
                 </div>
   
-                <div class="row mt-1">
+                <div class="row mb-2 g-3">
                   <div class="col-md">
                     <label for="{{ form.country.id_for_label }}">Country <span class='imp'>*</span></label>
                     {% render_field form.country class+="form-select validate" %}
@@ -183,12 +114,13 @@
                     <label for="{{ form.contact_mode.id_for_label }}">Contact Mode <span class='imp'>*</span></label>
                     {% render_field form.contact_mode class+="form-select validate" %}
                   </div>
-            
+  
                 </div>
   
-                <div class="row mt-1">
-                  <div class="col-md">
-                    <label for="{{ form.number_of_devices.id_for_label }}">No. of Devices <span class='imp'>*</span></label>
+                <div class="row mb-2 g-3">
+                  <div class="col-md-4">
+                    <label for="{{ form.number_of_devices.id_for_label }}">No. of Devices <span
+                        class='imp'>*</span></label>
                     {% render_field form.number_of_devices class+="form-control validate" %}
                   </div>
   
@@ -197,90 +129,100 @@
                     <div class="input-group">
                       {% render_field form.subdomain class+="form-control" aria-label="subdomain" aria-describedby="netrmm-label" onkeyup="check_subdomain_availablility()" %}
                       <span class="input-group-text" id="netrmm-label">.netrmm.com</span>
+                      <span class="text-primary bg-white input-group-text">
+                        <i class="bi bi-question-circle"
+                          title=" - Can use (0-9) Numbers&#10;- Can use (a-z) alphabets&#10;- Special Characters are not allowed&#10;- Hyphen (-) can be used in between only"></i>
+                      </span>
                     </div>
                     <span id="subdomain-help">
-                      
+  
                     </span>
                   </div>
                 </div>
                 <div class="row justify-content-end mt-3">
                   <div class="col-6">
-                    <button class="btn btn-primary w-100 text-white shadow" style="background-color: #5969f3; border-color: #5969f3;" type="submit" id="nextBtn" >Next <i class="bi bi-chevron-right ms-2"></i></button>
+                    <button class="btn btn-primary w-100 text-white shadow"
+                      style="background-color: #5969f3; border-color: #5969f3;" type="submit" id="nextBtn">Next <i
+                        class="bi bi-chevron-right ms-2"></i></button>
                   </div>
                 </div>
-                
+  
               </form>
-              
-              </div>
-              
+  
             </div>
   
           </div>
-  
         </div>
-  
-      </section><!-- End Contact Section -->
+
+      </div>
+
+      </div>
+
+    </section><!-- End Contact Section -->
 
   </main><!-- End #main -->
 
   {% include 'common/footer.html' %}
 
   {% include 'common/vendor_js.html' %}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script>
-    window.setTimeout(function() {
-      $(".prompts").fadeTo(500, 0).slideUp(500, function(){
-          $(this).remove(); 
-      });
-  }, 5000);
   
-  // subdomain availablity checker
-  var subdomain_help = document.getElementById('subdomain-help')
-  var submit_button = document.getElementById('nextBtn')
-  async function check_subdomain_availablility(event) { //Fetch orgs
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js"
+    integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    window.setTimeout(function () {
+      $(".prompts").fadeTo(500, 0).slideUp(500, function () {
+        $(this).remove();
+      });
+    }, 5000);
 
-        // regex to allow alphabets, numericals and hyphens only
-        const regex = /^[a-z0-9-]*$/;
+    // subdomain availablity checker
+    var subdomain_help = document.getElementById('subdomain-help')
+    var submit_button = document.getElementById('nextBtn')
+    async function check_subdomain_availablility(event) { //Fetch orgs
 
-        // covert current value to lowercase
-        var subdomain = document.getElementById('{{form.subdomain.id_for_label}}')
-        var currentValue = subdomain.value.toLowerCase();
-        subdomain.value = currentValue;
+      // regex to allow alphabets, numericals and hyphens only
+      const regex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-        // check if user inputs non allowed characters
-        if (!regex.test(currentValue)) {
-          // If not, remove the last character (the invalid character)
-          subdomain.value = currentValue.slice(0, -1);
-        }
+      // covert current value to lowercase
+      var subdomain = document.getElementById('{{form.subdomain.id_for_label}}')
+      var currentValue = subdomain.value.toLowerCase();
+      subdomain.value = currentValue;
 
-        if (subdomain.value == ''){
-          subdomain_help.innerHTML = ''
-          submit_button.setAttribute('disabled',true)
-        }
-        else{
-          try {
-              const response = await fetch(`http://127.0.0.1:8002/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
-              if (!response.ok) {
-              throw new Error(`HTTP error! status: ${response.status}`);
-              }
-              const data = await response.json();
-              console.log(data)
-              if(data['exists'] == true){
-                subdomain_help.className = 'form-text fw-normal text-danger'
-                subdomain_help.innerHTML = 'subdomain not available !'
-                submit_button.setAttribute('disabled',true)
-              }
-              else{
-                subdomain_help.className = 'form-text fw-normal text-success'
-                subdomain_help.innerHTML = 'subdomain available ✔'
-                submit_button.removeAttribute('disabled')
-              }
-          } catch (error) {
-              // console.error('There has been a problem with your fetch operation:', error);
-              // Handle the error by returning null or throwing the error further
-              subdomain_help.innerHTML = ''
+      // check if user inputs non allowed characters
+      if (!regex.test(currentValue)) {
+        // If not, remove the last character (the invalid character)
+        subdomain.value = currentValue.slice(0, -1);
+      }
+
+      if (subdomain.value == '') {
+        subdomain_help.innerHTML = ''
+        submit_button.setAttribute('disabled', true)
+      }
+      else {
+        try {
+          const response = await fetch(`http://127.0.0.1:8002/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
           }
+          const data = await response.json();
+          console.log(data)
+          if (data['exists'] == true) {
+            subdomain_help.className = 'form-text fw-normal text-danger'
+            subdomain_help.innerHTML = 'subdomain not available !'
+            submit_button.setAttribute('disabled', true)
+          }
+          else {
+            subdomain_help.className = 'form-text fw-normal text-success'
+            subdomain_help.innerHTML = 'subdomain available ✔'
+            submit_button.removeAttribute('disabled')
+          }
+        } catch (error) {
+          // console.error('There has been a problem with your fetch operation:', error);
+          // Handle the error by returning null or throwing the error further
+          subdomain_help.innerHTML = ''
         }
+      }
     }
   </script>
 </body>
