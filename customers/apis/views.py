@@ -9,7 +9,7 @@ class EmailValidationView(APIView):
         if not email:
             return Response({"error": "Email parameter is required."}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Specify the base URL and your API token for the external service
+        # Specify the base URL and API token for the external email validation service
         base_url = 'https://api.validemail.net/'
         token = 'fc1778482d204ad7a11b20818816f905'  # Securely store and use your actual API token
 
