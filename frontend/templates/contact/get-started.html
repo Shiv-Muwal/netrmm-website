@@ -13,34 +13,6 @@
     .imp {
       color: red;
     }
-
-    /*.tab {
-        display: none;
-      }*/
-    /* Make circles that indicate the steps of the form: */
-
-    /*.step {
-          height: 30px;
-          width: 30px;
-          margin: 0 2px;
-          border: none;  
-          border-radius: 50%;
-          display: inline-block;
-          background-color: #012970;
-          opacity: 0.5;
-      }
-      .step.active {
-        opacity: 1;
-      }
-      
-      
-      .step.finish {
-        background-color: #5969f3;
-        opacity: 1;
-      }
-      .alert{
-        transition: opacity 1s;
-      }*/
   </style>
 
   <main id="main">
@@ -88,6 +60,9 @@
                   <div class="col-md">
                     <label for="{{ form.email.id_for_label }}">Email <span class='imp'>*</span></label>
                     {% render_field form.email class+="form-control validate" %}
+                    <span id="email-help">
+  
+                    </span>
                   </div>
   
                   <div class="col-md">
@@ -127,7 +102,7 @@
                   <div class="col-md">
                     <label for="{{ form.subdomain.id_for_label }}">Subdomain Name <span class='imp'>*</span></label>
                     <div class="input-group">
-                      {% render_field form.subdomain class+="form-control" aria-label="subdomain" aria-describedby="netrmm-label" onkeyup="check_subdomain_availablility()" %}
+                      {% render_field form.subdomain class+="form-control" aria-label="subdomain" aria-describedby="netrmm-label" %}
                       <span class="input-group-text" id="netrmm-label">.netrmm.com</span>
                       <span class="text-primary bg-white input-group-text">
                         <i class="bi bi-question-circle"
@@ -170,6 +145,9 @@
     integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
+    const domain = window.location.host;
+    const scheme = window.location.protocol;
+
     window.setTimeout(function () {
       $(".prompts").fadeTo(500, 0).slideUp(500, function () {
         $(this).remove();
@@ -215,15 +193,100 @@
           else {
             subdomain_help.className = 'form-text fw-normal text-success'
             subdomain_help.innerHTML = 'subdomain available ✔'
-            submit_button.removeAttribute('disabled')
+            checkFormValidity();
+            // submit_button.removeAttribute('disabled')
           }
         } catch (error) {
-          // console.error('There has been a problem with your fetch operation:', error);
-          // Handle the error by returning null or throwing the error further
-          subdomain_help.innerHTML = ''
+          subdomain_help.innerHTML = 'Error checking subdomain';
+          subdomain_help.className = 'form-text fw-normal text-danger';
+          submit_button.setAttribute('disabled', true);
         }
       }
     }
+
+    // Debounce function to limit the rate at which a function can fire
+    function debounce(func, wait) {
+        let timeout;
+
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    var email_help = document.getElementById('email-help'); 
+    var submit_button = document.getElementById('nextBtn'); 
+
+    // Email validation function (async due to API call)
+    async function check_email_validation(event) {
+        var email = document.getElementById('{{form.email.id_for_label}}');
+        var currentValue = email.value.toLowerCase();
+
+        // Basic email format validation
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!regex.test(currentValue)) {
+            email_help.innerHTML = 'Invalid email format';
+            email_help.className = 'form-text fw-normal text-danger';
+            submit_button.setAttribute('disabled', true);
+        } else {
+            try {
+                const response = await fetch(`${scheme}//${domain}/api/customers/email-validator?email=${email.value}`); // Adjust the API endpoint
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                if (data.message == 'Email is available for registration.') {
+                    email_help.className = 'form-text fw-normal text-success';
+                    email_help.innerHTML = data.message;
+                    // Function to check overall form validity
+                    checkFormValidity(); 
+                } else {
+                    email_help.className = 'form-text fw-normal text-danger';
+                    email_help.innerHTML = data.message;
+                    submit_button.setAttribute('disabled', true);
+                }
+            } catch (error) {
+                email_help.innerHTML = 'Error checking email';
+                email_help.className = 'form-text fw-normal text-danger';
+                submit_button.setAttribute('disabled', true);
+            }
+        }
+    }
+
+    // Applying debounce to the email validation function
+    var debouncedCheckEmailValidation = debounce(check_email_validation, 500);
+
+    // Adding the debounced function as an event listener to the email input field
+    document.getElementById('{{form.email.id_for_label}}').addEventListener('keyup', debouncedCheckEmailValidation);
+    document.getElementById('{{form.email.id_for_label}}').addEventListener('paste', (event) => {
+        // Give a tiny delay to ensure the paste content is available
+        setTimeout(() => debouncedCheckEmailValidation(event), 1);
+    }); 
+
+
+    // Applying debounce to the subdomain validation function
+    var debouncedCheckSubdomainValidation = debounce(check_subdomain_availablility, 500);
+
+    // Adding the debounced function as an event listener to the email input field
+    document.getElementById('{{form.subdomain.id_for_label}}').addEventListener('keyup', debouncedCheckSubdomainValidation);
+
+
+    // Form validation checker for email and subdomain
+    function checkFormValidity() {
+      // Check if both subdomain and email are marked as valid
+      if (subdomain_help.className.includes('text-success') && email_help.className.includes('text-success')) {
+          submit_button.removeAttribute('disabled');
+      } else {
+          submit_button.setAttribute('disabled', true);
+      }
+    }
+  
   </script>
 </body>
 
