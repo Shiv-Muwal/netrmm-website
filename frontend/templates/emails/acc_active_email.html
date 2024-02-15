@@ -11,7 +11,7 @@
 					<a href="#" style="text-decoration: none;width: 100%;">
 						<p style="color:white;
 								  font-weight:bold;">
-							<img src="https://netrmm.com/static/media/logos/netrmm_logo.png" alt="netrmm_logo" style="display: block;padding: 0px;" width="40" height="40">
+							<img src="https://netrmm.com/media/logos/netrmm_logo.png" alt="netrmm_logo" style="display: block;padding: 0px;" width="40" height="40">
 							<br>    
 							NetRMM
 						</p>
@@ -36,7 +36,7 @@
 					</p>
                     <br>
                     <br>
-                    <a href="http://{{ domain }}{% url 'customers:activate' uidb64=uid token=token %}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;
+                    <a href="{{scheme}}://{{host}}{% url 'customers:activate' uidb64=uid token=token %}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;
 								color:#012970;
 								border: 2px solid #012970;
 								padding: 10px 12px;

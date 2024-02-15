@@ -58,4 +58,7 @@ urlpatterns = [
     # Release Notes
     path('',include('releasenote.urls')),
 
+    # APIS 
+    path('api/customers/',include('customers.apis.urls','customers_api')),
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

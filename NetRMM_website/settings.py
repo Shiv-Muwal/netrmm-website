@@ -43,11 +43,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # Third party modules
     'widget_tweaks',
     'django_countries',
     'phonenumber_field',
     'ckeditor',
     'ckeditor_uploader',
+    'rest_framework',
+    # Project apps
     'globals',
     'profiles',
     'frontend',
