@@ -1,40 +1,15 @@
-name: Deploy on Push
+name: Minimal Deploy Test
 
 on:
   push:
     branches:
-      - master  # Trigger on pushes to master branch
+      - master
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
-
-    - name: Set up SSH
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-        chmod 400 ~/.ssh/id_rsa
-        ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
-
-    - name: SSH and Deploy
-      run: |
-        ssh -o "StrictHostKeyChecking=no" ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'ENDSSH'
-          source /home/ubuntu/Environments/website/bin/activate
-          cd NetRMM_website/netrmm-website-github
-          git config --global credential.helper store
-          git config --global user.name ${{ secrets.GH_USERNAME }}
-          git config --global user.password ${{ secrets.GH_TOKEN }}
-          git pull
-          python3 manage.py makemigrations
-          python3 manage.py migrate
-          python3 manage.py collectstatic --noinput
-          sudo systemctl restart netrmm_website
-          sudo systemctl restart nginx
-          # Add any other commands you want to run below
-          # For example, restarting your application
-          # ./restart-server.sh
-        ENDSSH
+    - name: Echo Test
+      run: echo "Workflow test is successful."
