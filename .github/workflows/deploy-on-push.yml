@@ -1,15 +1,26 @@
-name: Minimal Deploy Test
+name: Deploy on Push
 
 on:
   push:
     branches:
-      - master
+      - master  # Trigger on pushes to master branch
 
 jobs:
-  test:
+  deploy:
     runs-on: ubuntu-latest
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
-    - name: Echo Test
-      run: echo "Workflow test is successful."
+
+    - name: Set up SSH
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 400 ~/.ssh/id_rsa
+        ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
+        
+    - name: SSH and Deploy
+      run: |
+        ssh -o "StrictHostKeyChecking=no" ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'ENDSSH'
+      
