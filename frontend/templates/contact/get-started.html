@@ -179,7 +179,7 @@
       }
       else {
         try {
-          const response = await fetch(`http://127.0.0.1:8002/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
+          const response = await fetch(`http://api.netrmm.com/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
           if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
           }
