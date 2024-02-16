@@ -11,7 +11,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v3
 
     - name: Set up SSH
       run: |
@@ -19,24 +19,33 @@ jobs:
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         chmod 400 ~/.ssh/id_rsa
         ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
-        
+
     - name: SSH and Deploy
       run: |
         ssh -o "StrictHostKeyChecking=no" ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'ENDSSH'
+          set -e  # Stop on first error
+          
+          # Activate virtual environment
           source /home/ubuntu/Environments/website/bin/activate
+          
+          # Navigate to project directory
           cd /home/ubuntu/NetRMM_website/netrmm-website-github
+          
+          # Setup git to use GitHub username and token for operations
           git config --global credential.helper store
-          git config --global user.name ${{ secrets.GH_USERNAME }}
-          git config --global user.password ${{ secrets.GH_TOKEN }}
+          echo "https://${{ secrets.GH_USERNAME }}:${{ secrets.GH_TOKEN }}@github.com" > ~/.git-credentials
+          
           git pull
+          
+          # Django project setup
           python3 manage.py makemigrations
           python3 manage.py migrate
           python3 manage.py collectstatic --noinput
+          
+          # Restart services
           sudo systemctl restart netrmm_website
           sudo systemctl restart nginx
-          # Add any other commands you want to run below
-          # For example, restarting your application
-          # ./restart-server.sh
+          # Add any other necessary commands or scripts below
+          
         ENDSSH
 
-      
