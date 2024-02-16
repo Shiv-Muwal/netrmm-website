@@ -154,139 +154,123 @@
       });
     }, 5000);
 
-    // subdomain availablity checker
-    var subdomain_help = document.getElementById('subdomain-help')
-    var submit_button = document.getElementById('nextBtn')
-    async function check_subdomain_availablility(event) { //Fetch orgs
+    // Subdomain availablity checker
+    // Get references to the DOM elements
+    var subdomain_help = document.getElementById('subdomain-help');
+    var email_help = document.getElementById('email-help');
+    var submit_button = document.getElementById('nextBtn');
 
-      // regex to allow alphabets, numericals and hyphens only
-      const regex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    // Loader message or image to display while fetching data
+    const loadingMessage = `<div class="d-flex align-items-center text-dark p-2">
+                              <strong role="status">Checking...</strong>
+                              <div class="spinner-border ms-auto" aria-hidden="true"></div>
+                            </div>`;
 
-      // covert current value to lowercase
-      var subdomain = document.getElementById('{{form.subdomain.id_for_label}}')
-      var currentValue = subdomain.value.toLowerCase();
-      subdomain.value = currentValue;
-
-      // check if user inputs non allowed characters
-      if (!regex.test(currentValue)) {
-        // If not, remove the last character (the invalid character)
-        subdomain.value = currentValue.slice(0, -1);
-      }
-
-      if (subdomain.value == '') {
-        subdomain_help.innerHTML = ''
-        submit_button.setAttribute('disabled', true)
-      }
-      else {
-        try {
-          const response = await fetch(`http://api.netrmm.com/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          const data = await response.json();
-          console.log(data)
-          if (data['exists'] == true) {
-            subdomain_help.className = 'form-text fw-normal text-danger'
-            subdomain_help.innerHTML = 'subdomain not available !'
-            submit_button.setAttribute('disabled', true)
-          }
-          else {
-            subdomain_help.className = 'form-text fw-normal text-success'
-            subdomain_help.innerHTML = 'subdomain available ✔'
-            checkFormValidity();
-            // submit_button.removeAttribute('disabled')
-          }
-        } catch (error) {
-          subdomain_help.innerHTML = 'Error checking subdomain';
-          subdomain_help.className = 'form-text fw-normal text-danger';
-          submit_button.setAttribute('disabled', true);
-        }
-      }
-    }
-
-    // Debounce function to limit the rate at which a function can fire
+    // Debounce function to limit how often a function can be called
     function debounce(func, wait) {
         let timeout;
-
         return function executedFunction(...args) {
             const later = () => {
                 clearTimeout(timeout);
                 func(...args);
             };
-
             clearTimeout(timeout);
             timeout = setTimeout(later, wait);
         };
     }
 
-    var email_help = document.getElementById('email-help'); 
-    var submit_button = document.getElementById('nextBtn'); 
+    // Async function to check subdomain availability
+    async function check_subdomain_availablility(event) {
+        // Regex to allow only letters, numbers, and hyphens in subdomain
+        const regex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+        var subdomain = document.getElementById('{{form.subdomain.id_for_label}}'); // Adjust to use the actual ID
+        var currentValue = subdomain.value.toLowerCase();
+        subdomain.value = currentValue;
 
-    // Email validation function (async due to API call)
+        // Validate the subdomain format
+        if (!regex.test(currentValue)) {
+            subdomain.value = currentValue.slice(0, -1); // Remove invalid characters
+        }
+
+        if (subdomain.value === '') {
+            subdomain_help.innerHTML = '';
+            submit_button.setAttribute('disabled', true);
+        } else {
+            subdomain_help.innerHTML = loadingMessage; // Display loader
+            try {
+                // Fetch request to check subdomain availability
+                const response = await fetch(`http://api.netrmm.com/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.message || `HTTP error! status: ${response.status}`);
+                
+                // Update UI based on availability
+                if (data['exists'] === true) {
+                    subdomain_help.className = 'form-text fw-normal text-danger';
+                    subdomain_help.innerHTML = 'Subdomain not available!';
+                } else {
+                    subdomain_help.className = 'form-text fw-normal text-success';
+                    subdomain_help.innerHTML = 'Subdomain available ✔';
+                }
+                // Check overall form validity
+                checkFormValidity();
+            } catch (error) {
+                subdomain_help.innerHTML = 'Error checking subdomain';
+                subdomain_help.className = 'form-text fw-normal text-danger';
+            }
+        }
+    }
+
+    // Async function to check email validation
     async function check_email_validation(event) {
-        var email = document.getElementById('{{form.email.id_for_label}}');
-        var currentValue = email.value.toLowerCase();
-
-        // Basic email format validation
+        // Regex for basic email format validation
         const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var email = document.getElementById('{{form.email.id_for_label}}'); // Adjust to use the actual ID
+        var currentValue = email.value.toLowerCase();
 
         if (!regex.test(currentValue)) {
             email_help.innerHTML = 'Invalid email format';
             email_help.className = 'form-text fw-normal text-danger';
             submit_button.setAttribute('disabled', true);
         } else {
+            email_help.innerHTML = loadingMessage; // Display loader
             try {
+                // Fetch request to validate email
                 const response = await fetch(`${scheme}//${domain}/api/customers/email-validator?email=${email.value}`); // Adjust the API endpoint
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
                 const data = await response.json();
-                if (data.message == 'Email is available for registration.') {
-                    email_help.className = 'form-text fw-normal text-success';
-                    email_help.innerHTML = data.message;
-                    // Function to check overall form validity
-                    checkFormValidity(); 
-                } else {
-                    email_help.className = 'form-text fw-normal text-danger';
-                    email_help.innerHTML = data.message;
-                    submit_button.setAttribute('disabled', true);
-                }
+                if (!response.ok) throw new Error(data.message || `HTTP error! status: ${response.status}`);
+                
+                // Update UI based on email validation response
+                email_help.className = data.message == 'Email is available for registration.' ? 'form-text fw-normal text-success' : 'form-text fw-normal text-danger';
+                email_help.innerHTML = data.message;
+                // Check overall form validity
+                checkFormValidity();
             } catch (error) {
                 email_help.innerHTML = 'Error checking email';
                 email_help.className = 'form-text fw-normal text-danger';
-                submit_button.setAttribute('disabled', true);
             }
         }
     }
 
-    // Applying debounce to the email validation function
+    // Apply debounce to the validation functions
     var debouncedCheckEmailValidation = debounce(check_email_validation, 500);
-
-    // Adding the debounced function as an event listener to the email input field
-    document.getElementById('{{form.email.id_for_label}}').addEventListener('keyup', debouncedCheckEmailValidation);
-    document.getElementById('{{form.email.id_for_label}}').addEventListener('paste', (event) => {
-        // Give a tiny delay to ensure the paste content is available
-        setTimeout(() => debouncedCheckEmailValidation(event), 1);
-    }); 
-
-
-    // Applying debounce to the subdomain validation function
     var debouncedCheckSubdomainValidation = debounce(check_subdomain_availablility, 500);
 
-    // Adding the debounced function as an event listener to the email input field
+    // Event listeners for keyup and paste events on email and subdomain fields
+    document.getElementById('{{form.email.id_for_label}}').addEventListener('keyup', debouncedCheckEmailValidation);
+    document.getElementById('{{form.email.id_for_label}}').addEventListener('paste', (event) => {
+        setTimeout(() => debouncedCheckEmailValidation(event), 1); // Delay to ensure paste content is processed
+    });
     document.getElementById('{{form.subdomain.id_for_label}}').addEventListener('keyup', debouncedCheckSubdomainValidation);
 
-
-    // Form validation checker for email and subdomain
+    // Function to check the overall validity of the form based on both fields
     function checkFormValidity() {
-      // Check if both subdomain and email are marked as valid
-      if (subdomain_help.className.includes('text-success') && email_help.className.includes('text-success')) {
-          submit_button.removeAttribute('disabled');
-      } else {
-          submit_button.setAttribute('disabled', true);
-      }
+        if (subdomain_help.className.includes('text-success') && email_help.className.includes('text-success')) {
+            submit_button.removeAttribute('disabled');
+        } else {
+            submit_button.setAttribute('disabled', true);
+        }
     }
-  
+
   </script>
 </body>
 
