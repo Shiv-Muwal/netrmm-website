@@ -199,7 +199,7 @@
             subdomain_help.innerHTML = loadingMessage; // Display loader
             try {
                 // Fetch request to check subdomain availability
-                const response = await fetch(`http://api.netrmm.com/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
+                const response = await fetch(`https://api.netrmm.com/api/configs/check-subdomain/?subdomain=${subdomain.value}`);
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.message || `HTTP error! status: ${response.status}`);
                 
