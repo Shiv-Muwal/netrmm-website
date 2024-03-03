@@ -29,8 +29,8 @@ class EmailValidationView(APIView):
             response.raise_for_status()
             data = response.json()
 
-            # if not data.get('IsValid', False):
-                # return Response({"message": "Email is not valid."})
+            # if not data.get('IsValid', False) or data.get('State') != 'Deliverable':
+            #     return Response({"message": "Email is not valid or deliverable."})
 
             if data.get('Disposable', False):
                 return Response({"message": "Temporary emails are not allowed."})
