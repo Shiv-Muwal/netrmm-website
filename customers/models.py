@@ -8,10 +8,10 @@ import uuid
 # Create your models here.
 class Customer(models.Model):
     unique_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
-    user = models.OneToOneField(User, on_delete=models.SET_NULL, blank=True, null=True)
+    # user = models.OneToOneField(User, on_delete=models.SET_NULL, blank=True, null=True)
     firstname = models.CharField(verbose_name='First name', max_length=100)
     lastname = models.CharField(verbose_name='Last name', max_length=100)
-    company_name = models.CharField(verbose_name='Company name', max_length=100, blank=True)
+    company_name = models.CharField(verbose_name='Company name', max_length=100)
     
     BRACKET_CHOICES = [
         ('msp', 'MSP'),

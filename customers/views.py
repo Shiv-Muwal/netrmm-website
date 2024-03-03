@@ -8,6 +8,7 @@ from django.contrib import messages
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
+from django.conf import settings
 
 from .models import Customer,ContactUs
 
@@ -92,6 +93,7 @@ def add_customer(request):
             return redirect('customers:add_customer')    
     context = {
                 'form': form,
+                'bool':settings.DEBUG
                 }
     return render(request, 'contact/get-started.html', context)
 
@@ -148,10 +150,13 @@ def contact_us(request):
     return render(request,'contact/contact-us.html',context)
 
 def start_trial(user_details):
-    api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
+    if settings.DEBUG:
+        api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
+    else:
+        api_url = "https://api.netrmm.com/api/configs/subdomain-registration/"
         
     # Define the API key for authentication
-    api_key = 'YbpBsOWr.i4AuCAj2zDCIr19SuEOPwdjIF2sproMs'
+    api_key = 'Nv7vH7sV.ZrwBXjglEYZMTMktFIE0gKqZ5uKeak31'
 
     # Define headers with the API key
     headers = {
