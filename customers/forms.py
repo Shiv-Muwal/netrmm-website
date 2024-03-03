@@ -1,7 +1,19 @@
-from django.forms import ModelForm
+from django.forms import ModelForm,TextInput
+from django.utils.translation import gettext_lazy as _
+
 from .models import Customer,ContactUs
 
+from phonenumber_field.formfields import PhoneNumberField
+
 class CustomerForm(ModelForm):
+    phone_number = PhoneNumberField(widget=TextInput(
+        attrs={
+            'placeholder': _('Phone number'),
+            'style': 'width: 100%;'  # This line sets the input field width to 100%
+        }), 
+        label=_("Phone number"), 
+        required=True
+    )
     class Meta:
         model = Customer
         fields = [
