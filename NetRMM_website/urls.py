@@ -28,7 +28,8 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('',include('customers.urls')),
     
-    
+    # Login
+    path('request-login/',views.login,name='login'),
     # Feature Request
     path('featurerequest/', views.featurerequest, name='featurerequest'),
     # Pricing
