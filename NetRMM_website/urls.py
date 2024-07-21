@@ -15,10 +15,27 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.sitemaps.views import sitemap
 from . import views
 from django.conf.urls.static import static
 from django.conf import settings
+from blogs.sitemap import ArticleSitemap, StaticViewSitemap as BlogStaticViewSitemap
+from customers.sitemap import StaticViewSitemap as CustomerStaticViewSitemap
+from documentation.sitemap import DocumentSitemap, DocCategorySitemap
+from releasenote.sitemap import ReleaseNoteDetailSitemap, ReleaseNoteListSitemap
+from .sitemap import StaticViewSitemap
 
+sitemaps = {
+    'articles': ArticleSitemap,
+    'blog_static': BlogStaticViewSitemap,
+    'customer_static': CustomerStaticViewSitemap,
+    'docs_documents': DocumentSitemap,
+    'docs_categories': DocCategorySitemap,
+    'releasenote_list': ReleaseNoteListSitemap,
+    'releasenote_detail': ReleaseNoteDetailSitemap,
+    'static': StaticViewSitemap,
+    
+}
 admin.site.site_header = "NetRMM Website Admin"
 admin.site.site_title = "NetRMM Website Admin Portal"
 admin.site.index_title = "Welcome to NetRMM Website Admin"
@@ -61,5 +78,7 @@ urlpatterns = [
 
     # APIS 
     path('api/customers/',include('customers.apis.urls','customers_api')),
+    # Sitemap
+    path('sitemap.xml/', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
