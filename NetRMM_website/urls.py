@@ -19,23 +19,21 @@ from django.contrib.sitemaps.views import sitemap
 from . import views
 from django.conf.urls.static import static
 from django.conf import settings
-from blogs.sitemap import ArticleSitemap, StaticViewSitemap as BlogStaticViewSitemap
-from customers.sitemap import StaticViewSitemap as CustomerStaticViewSitemap
-from documentation.sitemap import DocumentSitemap, DocCategorySitemap
-from releasenote.sitemap import ReleaseNoteDetailSitemap, ReleaseNoteListSitemap
-from .sitemap import StaticViewSitemap
+from .sitemaps import (
+    StaticViewSitemap,
+    DocsDetailSitemap,
+    ArticleSitemap,
+    ReleaseNoteDetailSitemap,
+)
 
 sitemaps = {
-    'articles': ArticleSitemap,
-    'blog_static': BlogStaticViewSitemap,
-    'customer_static': CustomerStaticViewSitemap,
-    'docs_documents': DocumentSitemap,
-    'docs_categories': DocCategorySitemap,
-    'releasenote_list': ReleaseNoteListSitemap,
-    'releasenote_detail': ReleaseNoteDetailSitemap,
+
     'static': StaticViewSitemap,
-    
+    'docs_details': DocsDetailSitemap,
+    'articles': ArticleSitemap,
+    'release_notes': ReleaseNoteDetailSitemap,
 }
+
 admin.site.site_header = "NetRMM Website Admin"
 admin.site.site_title = "NetRMM Website Admin Portal"
 admin.site.index_title = "Welcome to NetRMM Website Admin"
