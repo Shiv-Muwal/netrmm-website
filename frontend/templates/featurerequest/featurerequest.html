@@ -1,12 +1,6 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'common/base.html' %}
 
-{% include 'common/head.html' %}
-
-<body>
-
-  {% include 'common/header.html' %}
+{% block content %}
 
   
   <main id="main">
@@ -49,12 +43,5 @@
   
       </section><!-- End About Section -->
 
-  </main><!-- End #main -->
-
-  {% include 'common/footer.html' %}
-
-  {% include 'common/vendor_js.html' %}
-
-</body>
-
-</html>
+  </main>
+{% endblock %}
