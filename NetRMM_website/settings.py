@@ -90,6 +90,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
 
                 # Custom context processors
+                'blogs.context_processors.meta_tags',
                 'globals.context_processors.global_values',
                 'globals.context_processors.selected_settings',
 
