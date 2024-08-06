@@ -25,6 +25,7 @@ def all_docs(request):
         documents = Document.objects.filter(published=True).order_by('-created_at')
     context = {
         'categories':categories,
+        'page_name':'Docs',
         'documents':documents,
         'tags': tags
     }
@@ -41,6 +42,7 @@ def document_view(request,cat,doc):
     context = {
         'categories':categories,
         'document':document,
+        'title':document.title,
         'tags': tags
     }
     return render(request,'docs/document.html',context)

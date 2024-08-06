@@ -9,8 +9,14 @@
     <div class="container">
 
       <ol>
+        {% if category %}
         <li><a href="{% url 'homepage' %}">Home</a></li>
-        <li>Blog</li>
+        <li><a href="{% url 'blogs:blog' %}">Blog</a></li>
+        <li>{{ category.name }}</li>
+        {% else %}
+          <li><a href="{% url 'homepage' %}">Home</a></li>
+          <li>Blog</li>
+        {% endif %}
       </ol>
       <h2>
         Blog
@@ -61,9 +67,15 @@
               <i class="bi bi-tags"></i>
               <ul class="tags">
                 {% for tag in article.tags.all %}
-                <li><a href="?tag={{tag.slug}}">{{tag.name}}</a></li>
+                <li><a href="{% url 'blogs:blog' %}?tag={{tag.slug}}">{{tag.name}}</a></li>
                 {% endfor %}
               </ul>
+              <br>
+              
+              {% if article.category %}
+                <i class="bi bi-folder"></i>
+                <a href="{% url 'blogs:blog_category' slug=article.category.slug %}">{{ article.category.name }}</a>
+              {% endif %}
             </div>
 
           </article><!-- End blog entry -->

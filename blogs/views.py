@@ -1,11 +1,35 @@
 from http.client import HTTPResponse
 from django.shortcuts import render
-from .models import Article, Tag
+from .models import Article, Tag, Category
 # Pagination
 from django.core.paginator import Paginator
+from django.shortcuts import render, get_object_or_404
 
 
 # Create your views here.
+
+def blog_category(request,slug):
+    try:
+        category = Category.objects.get(slug=slug)
+        articles = Article.objects.filter(published=True,category=category).order_by('-created_at')
+    except Category.DoesNotExist:
+        category = None
+        articles = Article.objects.none()
+    paginator = Paginator(articles, 3)
+    page = request.GET.get('page')
+    articles = paginator.get_page(page)
+
+    tags = Tag.objects.all()
+    categories = Category.objects.all()
+
+    context = {
+        "category":category,
+        'articles': articles,
+        'tags': tags,
+        'categories': categories
+    }
+    return render(request, 'blogs/blog.html', context)
+
 
 def blog(request):
     if 'tag' in request.GET:
@@ -22,13 +46,18 @@ def blog(request):
     paginator = Paginator(articles, 3)
     page = request.GET.get('page')
     articles = paginator.get_page(page)
+    categories = Category.objects.all()
 
     context = {
+        'page_name':'blogs',
         'articles': articles,
         'tag': tag,
-        'tags': tags
+        'tags': tags,
+        'categories':categories
     }
     return render(request, 'blogs/blog.html', context)
+
+
 
 def article(request, slug):
     try:
@@ -36,8 +65,11 @@ def article(request, slug):
     except:
         article = None
     tags = Tag.objects.all()
+    categories = Category.objects.all()
+
     context = {
         'article': article,
-        'tags': tags
+        'tags': tags,
+        'categories':categories
     }
     return render(request, 'blogs/article.html', context)

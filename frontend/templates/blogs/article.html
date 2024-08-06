@@ -62,6 +62,11 @@
                 <li><a href="{% url 'blogs:blog' %}?tag={{tag.slug}}">{{tag.name}}</a></li>
                 {% endfor %}
               </ul>
+              <br>
+              {% if article.category %}
+                <i class="bi bi-folder"></i>
+                <a href="{% url 'blogs:blog_category' slug=article.category.slug %}">{{ article.category.name }}</a>
+              {% endif %}
             </div>
 
           </article><!-- End blog entry -->

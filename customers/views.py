@@ -93,7 +93,8 @@ def add_customer(request):
             return redirect('customers:add_customer')    
     context = {
                 'form': form,
-                'bool':settings.DEBUG
+                'bool':settings.DEBUG,
+                'page_name': 'Add Customer'
                 }
     return render(request, 'contact/get-started.html', context)
 
@@ -125,7 +126,7 @@ def activate(request, uidb64, token):
         print(user_details)
         start_trial(user_details)
         
-        return render(request,'emails/email_activate.html')
+        return render(request,'emails/email_activate.html',{'page_name': 'Account Activation'})
     else:
         return HttpResponse('Activation link is invalid!')
 
@@ -145,6 +146,7 @@ def contact_us(request):
             return redirect('customers:contact_us')
             
     context = {
+                'page_name': 'Contact Us',
                 'form': form,
             }
     return render(request,'contact/contact-us.html',context)
