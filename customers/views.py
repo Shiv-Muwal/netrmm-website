@@ -152,12 +152,11 @@ def contact_us(request):
 def start_trial(user_details):
     if settings.DEBUG:
         api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
+        api_key = 'coVAzYJW.BZnROnsPG9ZFvl6FrvYKx67c4UpB34sM'
     else:
         api_url = "https://api.netrmm.com/api/configs/subdomain-registration/"
+        api_key = 'QUgpBCY7.he3raspuHcssScDdRs175WRkGgpAEd3P'
         
-    # Define the API key for authentication
-    api_key = 'Nv7vH7sV.ZrwBXjglEYZMTMktFIE0gKqZ5uKeak31'
-
     # Define headers with the API key
     headers = {
         'Authorization': f'Api-Key {api_key}',
@@ -168,7 +167,7 @@ def start_trial(user_details):
     response = requests.post(api_url, json=user_details, headers=headers)
 
     # Check the response
-    if response.status_code == 200:
+    if response.status_code == 201:
         data = response.json()
         print(f"Username: {data['username']}")
         print(f"Password: {data['password']}")
