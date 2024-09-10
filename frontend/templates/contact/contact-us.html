@@ -1,197 +1,186 @@
-{% load static %}
+{% extends 'common/base.html' %}
 {% load widget_tweaks %}
-<!DOCTYPE html>
-<html lang="en">
 
-{% include 'common/head.html' %}
-
-<body>
-
-  {% include 'common/header.html' %}
-
-  <style>
-    .imp{
-        color: red;
+{% block content %}
+<style>
+  .imp{
+      color: red;
+  }
+  /*.tab {
+      display: none;
+    }*/
+    /* Make circles that indicate the steps of the form: */
+  
+    /*.step {
+        height: 30px;
+        width: 30px;
+        margin: 0 2px;
+        border: none;  
+        border-radius: 50%;
+        display: inline-block;
+        background-color: #012970;
+        opacity: 0.5;
     }
-    /*.tab {
-        display: none;
-      }*/
-      /* Make circles that indicate the steps of the form: */
+    .step.active {
+      opacity: 1;
+    }
     
-      /*.step {
-          height: 30px;
-          width: 30px;
-          margin: 0 2px;
-          border: none;  
-          border-radius: 50%;
-          display: inline-block;
-          background-color: #012970;
-          opacity: 0.5;
-      }
-      .step.active {
-        opacity: 1;
-      }
-      
-      
-      .step.finish {
-        background-color: #5969f3;
-        opacity: 1;
-      }*/
-      
-      
-  </style>
-  
-  <main id="main">
     
-    <section id="contact" class="contact mt-3">
+    .step.finish {
+      background-color: #5969f3;
+      opacity: 1;
+    }*/
+    
+    
+</style>
 
-        <div class="container" data-aos="fade-up">
+<main id="main">
   
-          <header class="section-header">
-            <p>Contact Us</p>
-          </header>
-  
-          <div class="row gy-2">
-  
-            <div class="col-lg-6">
-  
-              <div class="row gy-4">
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-geo-alt"></i>
-                    <h3>Address</h3>
-                    <p>
-                      651 N Broad St, Middletown, <br>DE 19709, United States
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-telephone"></i>
-                    <h3>Call Us</h3>
-                    <p>
-                      +1 302-261-2616
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-envelope"></i>
-                    <h3>Email Us</h3>
-                    <p>saras@netrmm.com</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="info-box">
-                    <i class="bi bi-clock"></i>
-                    <h3>Open Hours</h3>
-                    <p>Monday - Friday<br>9:00AM - 05:00PM</p>
-                  </div>
-                </div>
-              </div>
-  
-            </div> 
-            <div class="col-lg-5 mx-auto">
-            <!-- <div class="col-lg-6"> -->
-              <!-- <form action="forms/contact.php" method="post" class="php-email-form">
-                <div class="row gy-4">
-  
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
-                  </div>
-  
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required>
-                  </div>
-  
-                  <div class="col-md-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required>
-                  </div>
-  
-                  <div class="col-md-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
-                  </div>
-  
-                  <div class="col-md-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-  
-                    <button type="submit">Send Message</button>
-                  </div>
-  
-                </div>
-              </form> -->
-              {% include 'common/messages.html' %}
-              <div class="tab fw-bold">
-                
-              <form id="regForm" action="{% url 'customers:contact_us' %}" method="post">
-                {% csrf_token %}
-                <div class="row row-cols-1">
-                 <div class="col mt-1">
-                    <label for="{{ form.name.id_for_label  }}">Name <span class='imp'>*</span></label>
-                  {% render_field form.name class+="form-control" %}
-                  </div>
-                </div>
-  
-                <div class="row row-cols-1">
-                  <div class="col mt-1">
-                    <label for="{{ form.company_name.id_for_label  }}">Company Name <span class='imp'>*</span></label>
-                  {% render_field form.company_name class+="form-control" %}
-                  </div>  
-                </div>
-  
-                <div class="row row-cols-1">
-                  <div class="mt-1">
-                    <label for="{{ form.email.id_for_label  }}">Email <span class='imp'>*</span></label>
-                    {% render_field form.email class+="form-control" %}
-                    </div>
-                  
-                    <div class="mt-1">
-                      <label for="{{ form.phone_number.id_for_label  }}">Contact Number <span class='imp'>*</span></label>
-                      {% render_field form.phone_number class+="form-control" %}
-                    </div>
-                    <div class="mt-1">
-                        <label for="{{ form.message.id_for_label  }}">Message <span class='imp'>*</span></label>
-                        {% render_field form.message class+="form-control" rows=4 %}
-                    </div>
-                </div>
-                
-              </form>
-              
-              </div>
-              <!-- <div class="tab">
+  <section id="contact" class="contact mt-3">
 
-              </div> -->
-              
-              <div class="row mt-3">
-                <div class="col-md">
-                    <!-- <button class="btn btn-secondary w-100 text-white" style="background-color: #5969f3; border-color: #5969f3;" type="button" id="prevBtn" onclick="nextPrev(-1)"><i class="bi bi-chevron-left me-2"></i> Back</button> -->
-                </div>
-                <div class="col-md">
-                  <!-- onclick="nextPrev(1)" -->
-                    <button class="btn btn-primary w-100 text-white shadow" style="background-color: #5969f3; border-color: #5969f3;" type="button" onclick="submit_form()" id="nextBtn" >Next <i class="bi bi-chevron-right ms-2"></i></button>
+      <div class="container" data-aos="fade-up">
+
+        <header class="section-header">
+          <p>Contact Us</p>
+        </header>
+
+        <div class="row gy-2">
+
+          <div class="col-lg-6">
+
+            <div class="row gy-4">
+              <div class="col-md-6">
+                <div class="info-box">
+                  <i class="bi bi-geo-alt"></i>
+                  <h3>Address</h3>
+                  <p>
+                    651 N Broad St, Middletown, <br>DE 19709, United States
+                  </p>
                 </div>
               </div>
-              <!-- <div style="text-align:center;margin-top:40px;">
-                <span class="step"></span>
-                <span class="step"></span>  
-              </div> -->
-  
+              <div class="col-md-6">
+                <div class="info-box">
+                  <i class="bi bi-telephone"></i>
+                  <h3>Call Us</h3>
+                  <p>
+                    +1 302-261-2616
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-box">
+                  <i class="bi bi-envelope"></i>
+                  <h3>Email Us</h3>
+                  <p>saras@netrmm.com</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-box">
+                  <i class="bi bi-clock"></i>
+                  <h3>Open Hours</h3>
+                  <p>Monday - Friday<br>9:00AM - 05:00PM</p>
+                </div>
+              </div>
             </div>
-  
+
+          </div> 
+          <div class="col-lg-5 mx-auto">
+          <!-- <div class="col-lg-6"> -->
+            <!-- <form action="forms/contact.php" method="post" class="php-email-form">
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+
+                <div class="col-md-6 ">
+                  <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                </div>
+
+                <div class="col-md-12">
+                  <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                </div>
+
+                <div class="col-md-12">
+                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form> -->
+            {% include 'common/messages.html' %}
+            <div class="tab fw-bold">
+              
+            <form id="regForm" action="{% url 'customers:contact_us' %}" method="post">
+              {% csrf_token %}
+              <div class="row row-cols-1">
+               <div class="col mt-1">
+                  <label for="{{ form.name.id_for_label  }}">Name <span class='imp'>*</span></label>
+                {% render_field form.name class+="form-control" %}
+                </div>
+              </div>
+
+              <div class="row row-cols-1">
+                <div class="col mt-1">
+                  <label for="{{ form.company_name.id_for_label  }}">Company Name <span class='imp'>*</span></label>
+                {% render_field form.company_name class+="form-control" %}
+                </div>  
+              </div>
+
+              <div class="row row-cols-1">
+                <div class="mt-1">
+                  <label for="{{ form.email.id_for_label  }}">Email <span class='imp'>*</span></label>
+                  {% render_field form.email class+="form-control" %}
+                  </div>
+                
+                  <div class="mt-1">
+                    <label for="{{ form.phone_number.id_for_label  }}">Contact Number <span class='imp'>*</span></label>
+                    {% render_field form.phone_number class+="form-control" %}
+                  </div>
+                  <div class="mt-1">
+                      <label for="{{ form.message.id_for_label  }}">Message <span class='imp'>*</span></label>
+                      {% render_field form.message class+="form-control" rows=4 %}
+                  </div>
+              </div>
+              
+            </form>
+            
+            </div>
+            <!-- <div class="tab">
+
+            </div> -->
+            
+            <div class="row mt-3">
+              <div class="col-md">
+                  <!-- <button class="btn btn-secondary w-100 text-white" style="background-color: #5969f3; border-color: #5969f3;" type="button" id="prevBtn" onclick="nextPrev(-1)"><i class="bi bi-chevron-left me-2"></i> Back</button> -->
+              </div>
+              <div class="col-md">
+                <!-- onclick="nextPrev(1)" -->
+                  <button class="btn btn-primary w-100 text-white shadow" style="background-color: #5969f3; border-color: #5969f3;" type="button" onclick="submit_form()" id="nextBtn" >Next <i class="bi bi-chevron-right ms-2"></i></button>
+              </div>
+            </div>
+            <!-- <div style="text-align:center;margin-top:40px;">
+              <span class="step"></span>
+              <span class="step"></span>  
+            </div> -->
+
           </div>
-  
+
         </div>
-  
-      </section><!-- End Contact Section -->
 
-  </main><!-- End #main -->
+      </div>
 
-  {% include 'common/footer.html' %}
+    </section><!-- End Contact Section -->
 
-  {% include 'common/vendor_js.html' %}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</main><!-- End #main -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     window.setTimeout(function() {
       $(".prompts").fadeTo(500, 0).slideUp(500, function(){
@@ -278,7 +267,5 @@
       //... and adds the "active" class on the current step:
       x[n].className += " active";
     } */}
-    </script>
-</body>
-
-</html>
+</script>
+{% endblock %}

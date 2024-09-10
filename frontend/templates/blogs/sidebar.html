@@ -10,6 +10,16 @@
         </form>
       </div> -->
       <!-- End sidebar search formn-->
+      {% if categories %}
+      <h3 class="sidebar-title">Categories</h3>
+      <div class="sidebar-item tags">
+        <ul>
+          {% for category in categories %}
+          <li><a href="{% url 'blogs:blog_category' slug=category.slug %}">{{category.name}}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
 
       <!-- <h3 class="sidebar-title">Categories</h3>
       <div class="sidebar-item categories">

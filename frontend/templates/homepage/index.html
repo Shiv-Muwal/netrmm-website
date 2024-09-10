@@ -1,13 +1,8 @@
-{% load static %}
+{% extends 'common/base.html' %}
 {% load widget_tweaks %}
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
 
-{% include 'common/head.html' %}
-
-<body>
-
-{% include 'common/header.html' %}
+{% block content %}
 
 <!-- ======= Hero Section ======= -->
 <section id="hero" class="hero d-flex align-items-center">
@@ -449,10 +444,4 @@
 
 </main><!-- End #main -->
 
-{% include 'common/footer.html' %}
-
-{% include 'common/vendor_js.html' %}
-
-</body>
-
-</html>
+{% endblock %}

@@ -1,13 +1,7 @@
-{% load static %}
+{% extends 'common/base.html' %}
 {% load widget_tweaks %}
-<!DOCTYPE html>
-<html lang="en">
 
-{% include 'common/head.html' %}
-
-<body>
-
-  {% include 'common/header.html' %}
+{% block content %}
 
   <style>
     .imp {
@@ -138,9 +132,7 @@
 
   </main><!-- End #main -->
 
-  {% include 'common/footer.html' %}
-
-  {% include 'common/vendor_js.html' %}
+  
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js"
     integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ=="
@@ -316,6 +308,4 @@
     }
 
   </script>
-</body>
-
-</html>
+{% endblock %}

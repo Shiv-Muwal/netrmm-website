@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'common/base.html' %}
 
-<head>
-  {% include 'common/head.html' %}
-</head>
-
-<body>
-
-{% include 'common/header.html' %}
+{% block content %}
 
   <main id="main">
 
@@ -115,10 +108,4 @@
 
   </main><!-- End #main -->
 
-  {% include 'common/footer.html' %}
-
-{% include 'common/vendor_js.html' %}
-
-</body>
-
-</html>
+{% endblock %}

@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-b)drh@5fy*y^6)%pop@q8zbzlag75nz=*i@tp%+%8x$3^de(ki'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.syndication',
+    'django.contrib.sitemaps',
     # Third party modules
     'widget_tweaks',
     'django_countries',
@@ -88,6 +90,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
 
                 # Custom context processors
+                'blogs.context_processors.meta_tags',
                 'globals.context_processors.global_values',
                 'globals.context_processors.selected_settings',
 

@@ -19,6 +19,7 @@ def releasenotes(request):
     page = request.GET.get('page')
     releases = paginator.get_page(page)
     context = {
+        'page_name': 'Release Notes',
         'releases':releases
     }
     return render(request, 'release_notes/release_notes.html', context)
@@ -27,6 +28,7 @@ def releasenotes(request):
 def releasenote_detailed(request,release_id):
     releases = ReleaseNote.objects.get(unique_id=release_id)
     context = {
+        'title':releases.title,
         'release':releases
     }
     return render(request, 'release_notes/releasenote_detailed.html', context)

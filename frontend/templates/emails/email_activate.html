@@ -1,14 +1,7 @@
-{% load static %}
+{% extends 'common/base.html' %}
 {% load widget_tweaks %}
-<!DOCTYPE html>
-<html lang="en">
 
-{% include 'common/head.html' %}
-
-<body>
-
-  {% include 'common/header.html' %}
-
+{% block content %}
   
   <main id="main">
     
@@ -34,10 +27,4 @@
 
   </main><!-- End #main -->
 
-  {% include 'common/footer.html' %}
-
-  {% include 'common/vendor_js.html' %}
-
-</body>
-
-</html>
+{% endblock %}
