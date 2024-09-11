@@ -156,7 +156,7 @@ def start_trial(user_details):
         api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
         api_key = 'coVAzYJW.BZnROnsPG9ZFvl6FrvYKx67c4UpB34sM'
     else:
-        api_url = "https://api.netrmm.com/api/configs/subdomain-registration/"
+        api_url = "https://demo.netrmm.com/api/configs/subdomain-registration/"
         api_key = 'QUgpBCY7.he3raspuHcssScDdRs175WRkGgpAEd3P'
         
     # Define headers with the API key
