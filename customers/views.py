@@ -154,10 +154,10 @@ def contact_us(request):
 def start_trial(user_details):
     if settings.DEBUG:
         api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
-        api_key = 'coVAzYJW.BZnROnsPG9ZFvl6FrvYKx67c4UpB34sM'
+        api_key = 'se9vIzU3.LerJDccrbvrTuKaGXZQfdXHu26BiKdK1'
     else:
         api_url = "https://demo.netrmm.com/api/configs/subdomain-registration/"
-        api_key = 'QUgpBCY7.he3raspuHcssScDdRs175WRkGgpAEd3P'
+        api_key = 'WxgdvVLG.h2s60mbmphEFUvhBWyOiW0o0duuql9cS'
         
     # Define headers with the API key
     headers = {
