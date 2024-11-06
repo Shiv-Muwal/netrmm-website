@@ -104,8 +104,8 @@ WSGI_APPLICATION = 'NetRMM_website.wsgi.application'
 
 EMAIL_USE_TLS = True
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_HOST_USER = 'madbrand.dev@gmail.com'
-EMAIL_HOST_PASSWORD = 'qudunlioodwlszco'
+EMAIL_HOST_USER = 'pravin@netrmm.com'
+EMAIL_HOST_PASSWORD = 'vgmtbkyvwvsnqwhe'
 EMAIL_PORT = 587
 
 # Database
