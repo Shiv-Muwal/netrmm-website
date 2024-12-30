@@ -77,6 +77,6 @@ urlpatterns = [
     # APIS 
     path('api/customers/',include('customers.apis.urls','customers_api')),
     # Sitemap
-    path('sitemap.xml/', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
