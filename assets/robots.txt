@@ -2,6 +2,8 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /*?tag=
+Disallow: /*?version=
+Disallow: /*?category=
 
 # Specific rules for Googlebot
 User-agent: Googlebot
