@@ -22,25 +22,6 @@ def add_customer(request):
     """
     Add a customer.
     """
-    # last_user = Customer.objects.all().last()
-    # company_name = last_user.company_name
-    # # print(company_name)
-    # user_details = {
-    #         'user_details':{
-    #             'first_name':last_user.firstname,
-    #             'last_name':last_user.lastname,
-    #             'email':last_user.email,
-    #             'subdomain':last_user.subdomain,
-    #             'phone_number':f"{last_user.phone_number.as_e164}",
-    #             'country':last_user.country.code
-    #         }
-    #     }
-        
-    # if company_name:
-    #     user_details['user_details']['company_name'] = company_name
-    # print(user_details)
-    # start_trial(user_details)
-
     form = CustomerForm()
     if request.method == 'POST':
         form = CustomerForm(request.POST)
@@ -108,23 +89,24 @@ def activate(request, uidb64, token):
     if user is not None and account_activation_token.check_token(user, token):
         user.email_verified = True
         user.save()
+        # TODO: Defunct code
         # Start User Trial
-        company_name = user.company_name
-        user_details = {
-                'user_details':{
-                    'first_name':user.firstname,
-                    'last_name':user.lastname,
-                    'email':user.email,
-                    'subdomain':user.subdomain,
-                    'phone_number':f"{user.phone_number.as_e164}",
-                    'country':user.country.code
-                }
-            }
+        # company_name = user.company_name
+        # user_details = {
+        #         'user_details':{
+        #             'first_name':user.firstname,
+        #             'last_name':user.lastname,
+        #             'email':user.email,
+        #             'subdomain':user.subdomain,
+        #             'phone_number':f"{user.phone_number.as_e164}",
+        #             'country':user.country.code
+        #         }
+        #     }
             
-        if company_name:
-            user_details['user_details']['company_name'] = company_name
-        print(user_details)
-        start_trial(user_details)
+        # if company_name:
+        #     user_details['user_details']['company_name'] = company_name
+        # print(user_details)
+        # start_trial(user_details)
         
         return render(request,'emails/email_activate.html',{'page_name': 'Account Activation'})
     else:
@@ -151,6 +133,7 @@ def contact_us(request):
             }
     return render(request,'contact/contact-us.html',context)
 
+# TODO: Defunct code
 def start_trial(user_details):
     if settings.DEBUG:
         api_url = "http://127.0.0.1:8002/api/configs/subdomain-registration/"
