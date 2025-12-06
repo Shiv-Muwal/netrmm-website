@@ -2,6 +2,7 @@ from django.forms import ModelForm,TextInput
 from django.utils.translation import gettext_lazy as _
 
 from .models import Customer,ContactUs
+from django import forms
 
 from phonenumber_field.formfields import PhoneNumberField
 
@@ -12,6 +13,12 @@ class CustomerForm(ModelForm):
             'style': 'width: 100%;'  # This line sets the input field width to 100%
         }), 
         label=_("Phone number"), 
+        required=True
+    )
+    country = forms.ChoiceField(
+        choices=[("", "Select Country Name")] +
+                list(Customer._meta.get_field('country').choices),
+        widget=forms.Select(attrs={"class": "form-select validate"}),
         required=True
     )
     class Meta:

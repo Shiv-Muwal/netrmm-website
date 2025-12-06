@@ -114,13 +114,21 @@
         </a>      
         <nav id="navbar" class="navbar">
             <ul>
-            <li><a class="nav-link scrollto active" href="{{home_url}}">Home</a></li>
-            <li><a class="nav-link" href="{% url 'buildwithnetrmm' %}">Build With NetRMM</a></li>
-            <li><a class="nav-link" href="{% url 'releasenote:releasenotes' %}">Release Notes</a></li>
+            {% url 'buildwithnetrmm' as buildwithnetrmm_url %}
+            {% url 'releasenote:releasenotes' as releasenotes_url %}
+            {% url 'pricing' as pricing_url %}
+            {% url 'blogs:blog' as blog_url %}
+            {% url 'customers:contact_us' as contact_us_url %}
+            {% url 'careers' as careers_url %}
+            {% url 'login' as login_url %}
+            {% url 'features' as features_url %}
+            <li class="ps-4"><a class="nav-link scrollto{% if request.path == home_url %} active{% endif %}" href="{{home_url}}">Home</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == buildwithnetrmm_url %} active{% endif %}" href="{{buildwithnetrmm_url}}">Build With Us</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == releasenotes_url or request.path|slice:':14' == '/releasenotes/' %} active{% endif %}" href="{{releasenotes_url}}">Release Notes</a></li>
             <!-- <li><a class="nav-link scrollto" href="#services">Services</a></li> -->
             <!-- <li><a class="nav-link scrollto" href="#portfolio">Portfolio</a></li> -->
             <!-- <li><a href="blog.html">Blog</a></li> -->
-            <li class="dropdown"><a href="#"><span>Products</span> <i class="bi bi-chevron-down"></i></a>
+            <li class="dropdown ps-4"><a href="#"><span>Products</span> <i class="bi bi-chevron-down"></i></a>
                 <ul>
                 <li><a href="{% url 'features' %}">RMM</a></li>
                 <!-- <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
@@ -135,11 +143,11 @@
                 <li><a href="#">Remote Desktop</a></li>
                 </ul>
             </li>
-            <li><a class="nav-link" href="{% url 'pricing' %}">Pricing</a></li>
-            <li><a class="nav-link" href="{% url 'blogs:blog' %}">Blog</a></li>
-            <li><a class="nav-link" href="{% url 'customers:contact_us' %}">Contact Us</a></li>
-            <li><a class="nav-link" href="{% url 'careers' %}">Careers</a></li>
-            <li><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == pricing_url %} active{% endif %}" href="{{pricing_url}}">Pricing</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == blog_url or request.path|slice:':6' == '/blog/' %} active{% endif %}" href="{{blog_url}}">Blog</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == contact_us_url %} active{% endif %}" href="{{contact_us_url}}">Contact Us</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == careers_url %} active{% endif %}" href="{{careers_url}}">Careers</a></li>
+            <li class="ps-4"><a class="nav-link{% if request.path == login_url %} active{% endif %}" href="{{login_url}}">Login</a></li>
             <a class="getstarted" href="{% url 'customers:add_customer' %}">Get Started</a>
             </ul>
             <i class="bi bi-list mobile-nav-toggle"></i>

@@ -1,21 +1,36 @@
 {% extends 'common/base.html' %}
 
 {% block content %}
+<style>
+          .alert-dark {
+            color: #141619 ;
+            background-color: #ededff;
+            border-color: #bcbebf;
+        }
+</style>
 
   <main id="main">
 
     <!-- ======= Breadcrumbs ======= -->
     <section class="breadcrumbs">
       <div class="container">
-
-        <ol>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li>Release Notes</li>
-        </ol>
-        <h2>
-          Release Notes
-        </h2>
-
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <ol>
+              <li><a href="{% url 'homepage' %}">Home</a></li>
+              <li>Release Notes</li>
+            </ol>
+            <h2>
+              Release Notes
+            </h2>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group">
+              <input type="text" class="form-control" id="search-input" placeholder="Search Version" aria-label="Search Version" aria-describedby="searchbtn">
+              <button class="btn btn-outline-primary" type="button" id="searchbtn" onclick="filter_by_version()"><i class="bi bi-search"></i></button>
+            </div>
+          </div>
+        </div>
       </div>
     </section><!-- End Breadcrumbs -->
 
@@ -25,7 +40,7 @@
 
         <div class="row justify-content-center">
 
-          <div class="col-lg-8 entries">
+          <div class="col-lg-12 entries">
 
             <article class="entry">
               <div class="list-group">
@@ -89,7 +104,6 @@
             </div>
 
           </div><!-- End blog entries list -->
-          {% include 'release_notes/sidebar.html' %}
 
           <div class="row row-cols-1 mx-auto">
             <div class="col-lg-10 mx-auto">
@@ -107,5 +121,12 @@
     </section><!-- End Blog Section -->
 
   </main><!-- End #main -->
+
+  <script>
+    let version = document.getElementById('search-input')
+    function filter_by_version(){
+        window.location = `{% url 'releasenote:releasenotes' %}`+`?version=${version.value}`
+    }
+  </script>
 
 {% endblock %}

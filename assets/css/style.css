@@ -238,7 +238,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0 10px 30px;
+  padding: 10px 0 10px 0;
   font-family: "Nunito", sans-serif;
   font-size: 16px;
   font-weight: 700;
@@ -373,7 +373,7 @@ section {
   transition: 0.3s;
 }
 .navbar-mobile a, .navbar-mobile a:focus {
-  padding: 10px 20px;
+  padding: 10px 0 10px 0;
   font-size: 15px;
   color: #012970;
 }
@@ -463,6 +463,9 @@ section {
   }
 }
 @media (max-width: 991px) {
+  .navbar ul li {
+    padding-right: 20px !important;
+  }
   .hero {
     height: auto;
     padding: 120px 0 60px 0;
@@ -1339,6 +1342,14 @@ section {
 /*--------------------------------------------------------------
 # Recent Blog Posts
 --------------------------------------------------------------*/
+.recent-blog-posts .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+.recent-blog-posts .row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+}
 .recent-blog-posts .post-box {
   box-shadow: 0px 0 30px rgba(1, 41, 112, 0.08);
   transition: 0.3s;
@@ -1349,14 +1360,23 @@ section {
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 .recent-blog-posts .post-box .post-img {
   overflow: hidden;
   margin: -30px -30px 15px -30px;
   position: relative;
+  height: 280px;
+  width: calc(100% + 60px);
+  flex-shrink: 0;
 }
 .recent-blog-posts .post-box .post-img img {
   transition: 0.5s;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-width: 100%;
 }
 .recent-blog-posts .post-box .post-date {
   font-size: 16px;
@@ -1372,6 +1392,7 @@ section {
   margin-bottom: 18px;
   position: relative;
   transition: 0.3s;
+  flex-grow: 0;
 }
 .recent-blog-posts .post-box .readmore {
   display: flex;
@@ -1379,6 +1400,7 @@ section {
   font-weight: 600;
   line-height: 1;
   transition: 0.3s;
+  margin-top: auto;
 }
 .recent-blog-posts .post-box .readmore i {
   line-height: 0;
@@ -1391,10 +1413,40 @@ section {
 .recent-blog-posts .post-box:hover .post-img img {
   transform: rotate(6deg) scale(1.2);
 }
+.post-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 16px;
+}
+
+/* IMAGE BOX FIX */
+.post-img {
+    width: 100%;
+    height: 220px;   /* FIXED IMAGE HEIGHT */
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+}
+
+/* IMAGE FIT PERFECTLY */
+.post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Push read more to bottom */
+.readmore {
+    margin-top: auto;
+}
 
 /*--------------------------------------------------------------
 # Contact
 --------------------------------------------------------------*/
+.contact {
+  padding: 100px 0 20px 0;
+}
 .contact .info-box {
   color: #444444;
   background: #fafbff;
@@ -1807,9 +1859,6 @@ section {
   color: #012970;
   position: relative;
 }
-.blog .sidebar .sidebar-item {
-  margin-bottom: 30px;
-}
 .blog .sidebar .search-form form {
   background: #fff;
   border: 1px solid #ddd;
@@ -1849,10 +1898,11 @@ section {
   padding: 0;
 }
 .blog .sidebar .categories ul li + li {
-  padding-top: 10px;
+  padding-top: 0px;
 }
 .blog .sidebar .categories ul a {
   color: #012970;
+  font-weight: 600;
   transition: 0.3s;
 }
 .blog .sidebar .categories ul a:hover {

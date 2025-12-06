@@ -7,24 +7,38 @@
   <!-- ======= Breadcrumbs ======= -->
   <section class="breadcrumbs">
     <div class="container">
-
-      <ol>
-        {% if category %}
-        <li><a href="{% url 'homepage' %}">Home</a></li>
-        <li><a href="{% url 'blogs:blog' %}">Blog</a></li>
-        <li>{{ category.name }}</li>
-        {% else %}
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li>Blog</li>
-        {% endif %}
-      </ol>
-      <h2>
-        Blog
-        {% if tag %}
-        : {{tag.name}}
-        {% endif %}
-      </h2>
-
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <ol>
+            {% if category %}
+            <li><a href="{% url 'homepage' %}">Home</a></li>
+            <li><a href="{% url 'blogs:blog' %}">Blog</a></li>
+            <li>{{ category.name }}</li>
+            {% else %}
+              <li><a href="{% url 'homepage' %}">Home</a></li>
+              <li>Blog</li>
+            {% endif %}
+          </ol>
+          <h2>
+            Blog
+            {% if tag %}
+            : {{tag.name}}
+            {% endif %}
+          </h2>
+        </div>
+        <div class="col-lg-4">
+          {% if tags %}
+          <h3 class="sidebar-title">Tags</h3>
+          <div class="sidebar-item tags">
+            <ul class="list-unstyled d-flex gap-3">
+              {% for tag in tags %}
+              <li><a href="{% url 'blogs:blog' %}?tag={{tag.slug}}">{{tag.name}}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
     </div>
   </section><!-- End Breadcrumbs -->
 
@@ -32,7 +46,7 @@
   <section id="blog" class="blog">
     <div class="container" data-aos="fade-up">
 
-      <div class="row">
+      <div class="row justify-content-center">
 
         <div class="col-lg-8 entries">
           {% for article in articles %}
@@ -120,8 +134,6 @@
           </div>
 
         </div><!-- End blog entries list -->
-
-        {% include 'blogs/sidebar.html' %}
 
       </div>
 

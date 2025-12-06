@@ -111,9 +111,30 @@
    * Mobile nav toggle
    */
   on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
+    const navbar = select('#navbar')
+    const backToTop = select('.back-to-top')
+    navbar.classList.toggle('navbar-mobile')
     this.classList.toggle('bi-list')
     this.classList.toggle('bi-x')
+    
+    // Prevent body scroll when mobile menu is open
+    if (navbar.classList.contains('navbar-mobile')) {
+      document.body.style.overflow = 'hidden'
+      // Hide back-to-top button when mobile menu is open
+      if (backToTop) {
+        backToTop.style.visibility = 'hidden'
+        backToTop.style.opacity = '0'
+        backToTop.style.pointerEvents = 'none'
+      }
+    } else {
+      document.body.style.overflow = ''
+      // Show back-to-top button when menu closes
+      if (backToTop && backToTop.classList.contains('active')) {
+        backToTop.style.visibility = ''
+        backToTop.style.opacity = ''
+        backToTop.style.pointerEvents = ''
+      }
+    }
   })
 
   /**
@@ -123,6 +144,35 @@
     if (select('#navbar').classList.contains('navbar-mobile')) {
       e.preventDefault()
       this.nextElementSibling.classList.toggle('dropdown-active')
+    }
+  }, true)
+
+  /**
+   * Close mobile menu when clicking on nav links
+   */
+  on('click', '.navbar-mobile .nav-link', function(e) {
+    if (this.parentElement.classList.contains('dropdown')) {
+      return
+    }
+    const navbar = select('#navbar')
+    const backToTop = select('.back-to-top')
+    if (navbar && navbar.classList.contains('navbar-mobile')) {
+      const mobileToggle = select('.mobile-nav-toggle')
+      if (mobileToggle) {
+        navbar.classList.remove('navbar-mobile')
+        mobileToggle.classList.add('bi-list')
+        mobileToggle.classList.remove('bi-x')
+        
+        // Enable body scroll when menu closes
+        document.body.style.overflow = ''
+        
+        // Show back-to-top button when menu closes
+        if (backToTop && backToTop.classList.contains('active')) {
+          backToTop.style.visibility = ''
+          backToTop.style.opacity = ''
+          backToTop.style.pointerEvents = ''
+        }
+      }
     }
   }, true)
 

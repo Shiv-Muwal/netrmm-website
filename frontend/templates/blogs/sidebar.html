@@ -1,3 +1,4 @@
+{% if categories %}
 <div class="col-lg-4">
 
     <div class="sidebar">
@@ -10,7 +11,6 @@
         </form>
       </div> -->
       <!-- End sidebar search formn-->
-      {% if categories %}
       <h3 class="sidebar-title">Categories</h3>
       <div class="sidebar-item tags">
         <ul>
@@ -19,7 +19,6 @@
           {% endfor %}
         </ul>
       </div>
-      {% endif %}
 
       <!-- <h3 class="sidebar-title">Categories</h3>
       <div class="sidebar-item categories">
@@ -66,18 +65,12 @@
           <time datetime="2020-01-01">Jan 1, 2020</time>
         </div>
 
-      </div> -->
+      </div> --> 
       <!-- End sidebar recent posts-->
 
-      <h3 class="sidebar-title">Tags</h3>
-      <div class="sidebar-item tags">
-        <ul>
-          {% for tag in tags %}
-          <li><a href="{% url 'blogs:blog' %}?tag={{tag.slug}}">{{tag.name}}</a></li>
-          {% endfor %}
-        </ul>
       </div><!-- End sidebar tags-->
 
     </div><!-- End sidebar -->
 
   </div><!-- End blog sidebar -->
+{% endif %}
